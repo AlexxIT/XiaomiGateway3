@@ -26,17 +26,17 @@
         }
       },
       "cloud_captcha": {
-        "title": "Verify account",
-        "description": "Enter code from: ![]({image})",
+        "title": "验证账户",
+        "description": "请输入下图中的验证码：![]({image})",
         "data": {
-          "code": "Code"
+          "code": "验证码"
         }
       },
       "cloud_verify": {
-        "title": "Verify account",
-        "description": "Enter code from: {address}",
+        "title": "验证账户",
+        "description": "请输入发送至 {address} 的验证码",
         "data": {
-          "code": "Code"
+          "code": "验证码"
         }
       },
       "token": {
