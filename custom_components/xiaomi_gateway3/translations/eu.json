@@ -1,0 +1,126 @@
+{
+  "config": {
+    "error": {
+      "no_servers": "Hautatu gutxienez zerbitzari bat",
+      "cant_login": "Ezin da saioa hasi; egiaztatu erabiltzaile-izena eta pasahitza",
+      "cant_connect": "Ezin da atebidearekin konektatu",
+      "no_key": "Gakorik gabeko atebide-firmwarea ez da onartzen",
+      "wrong_model": "Atebide-eredua ez da onartzen",
+      "wrong_token": "Mi Home tokena okerra da",
+      "wrong_telnet": "Telnet irekitzeko komandoa okerra da",
+      "verify": "Egin klik URLa egiaztatzeko"
+    },
+    "step": {
+      "user": {
+        "title": "Hautatu ekintza",
+        "data": {
+          "action": "Ekintza"
+        }
+      },
+      "cloud": {
+        "title": "Gehitu Mi Cloud kontua",
+        "description": "Hautatu gailuak dituzun zerbitzariak soilik",
+        "data": {
+          "username": "Helbide elektronikoa / Mi kontuaren IDa",
+          "password": "Pasahitza",
+          "servers": "Zerbitzariak"
+        }
+      },
+      "cloud_captcha": {
+        "title": "Egiaztatu kontua",
+        "description": "Idatzi irudiko kodea: ![]({image})",
+        "data": {
+          "code": "Kodea"
+        }
+      },
+      "cloud_verify": {
+        "title": "Egiaztatu kontua",
+        "description": "Idatzi hona bidalitako kodea: {address}",
+        "data": {
+          "code": "Kodea"
+        }
+      },
+      "token": {
+        "description": "Mi Home tokena automatikoki lor dezakezu [hodeiko integrazioa]({link}) erabiliz.",
+        "data": {
+          "host": "Ostalaria",
+          "token": "Tokena",
+          "key": "Gakoa"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "cloud": {
+        "title": "MiCloud gailuen informazioa",
+        "data": {
+          "did": "Gailua"
+        },
+        "description": "{device_info}"
+      },
+      "user": {
+        "title": "Atebidearen konfigurazioa",
+        "data": {
+          "host": "Ostalaria",
+          "token": "Tokena",
+          "key": "Gakoa",
+          "telnet_cmd": "Telnet irekitzeko komandoa",
+          "ble": "Onartu Bluetooth gailuak",
+          "stats": "Gehitu estatistika-sentsoreak",
+          "debug": "Arazketa-erregistroak"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "action": "Ekintza"
+    }
+  },
+  "entity": {
+    "select": {
+      "command": {
+        "state": {
+          "info": "Gailuaren informazioa",
+          "update": "Gailuaren eguneratzea",
+          "pair": "Zigbee parekatzea",
+          "force_pair": "Zigbee parekatze behartua",
+          "bind": "Zigbee lotzea",
+          "ota": "Zigbee OTA",
+          "reconfig": "Zigbee birkonfigurazioa",
+          "parent_scan": "Zigbee sareko nodo gurasoaren bilaketa",
+          "firmware_lock": "Atebidearen firmware-blokeoa",
+          "reboot": "Atebidea berrabiaraztea",
+          "run_ftp": "FTP abiaraztea atebidean",
+          "flash_ezsp": "Zigbee EZSP firmwarea grabatzea",
+          "openmiio_restart": "OpenmiIO berrabiaraztea",
+          "disable": "Atebidea desgaitzea",
+          "enable": "Atebidea gaitzea",
+          "rejoin": "Zigbee sarera berriro batzea",
+          "remove": "Zigbee gailua ezabatzea"
+        }
+      },
+      "data": {
+        "state": {
+          "enabled": "Gaituta",
+          "disabled": "Desgaituta",
+          "unknown": "Ezezaguna",
+          "ok": "OK",
+          "error": "ERROREA",
+          "permit_join": "Parekatzeko prest",
+          "stop_join": "Parekatzea geldituta",
+          "cancel": "Utzi",
+          "key_secure": "Bidali sareko gakoa (modu segurua)",
+          "key_legacy": "Bidali sareko gakoa (modu zaharra)",
+          "no_firmware": "Firmwarerik ez",
+          "bind": "Lotu",
+          "unbind": "Askatu",
+          "no_devices": "Ez dago gailurik",
+          "original": "Jatorrizkoa",
+          "custom": "Pertsonalizatua"
+        }
+      }
+    }
+  }
+}
