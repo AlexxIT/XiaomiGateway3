@@ -5696,6 +5696,16 @@ DEVICES += [{
         BoolConv("motor_reverse", "switch", mi="2.p.5", entity=ENTITY_CONFIG), # config
     ],
 }, {
+    # https://home.miot-spec.com/p/dooya.motor.1545mc
+    30198: ["Dooya", "Smart Curtain Controller C3", "dooya.motor.1545mc"],
+    "spec": [
+        MapConv("curtain", "cover", mi="2.p.1", map={1: "open", 2: "close", 3: "stop"}, entity={"class": "shade"}),
+        MapConv("run_state", mi="2.p.2", map={1: "opening", 2: "closing", 3: "stop"}),
+        CurtainPosConv("position", mi="2.p.4"),
+        BaseConv("target_position", mi="2.p.3"),
+        MapConv("motor_reverse", "switch", mi="2.p.5", map={1: False, 2: True}, entity=ENTITY_CONFIG),
+    ],
+}, {
     # https://home.miot-spec.com/p/ckcper.switch.bln001
     29462: ["Cpcker", "Single Wall Switch", "PKZN-MJST-M3", "ckcper.switch.bln001"],
     "spec": [
