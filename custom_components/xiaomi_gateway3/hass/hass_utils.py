@@ -102,6 +102,12 @@ async def setup_cloud(hass: HomeAssistant, config_entry: ConfigEntry):
         store_device["cloud_name"] = cloud_device["name"]
         if fw := cloud_device["extra"].get("fw_version"):
             store_device["cloud_fw"] = fw
+        spec = cloud_device.get("spec_type")
+        if cloud_device.get("model") == "mijia.light.group3" and isinstance(spec, str):
+            store_device["spec_type"] = spec
+            # The gateway may already have added the group before cloud setup.
+            if device := XGateway.devices.get(cloud_device["did"]):
+                device.dispatch({"spec_type": spec})
 
         await update_device_name(hass, cloud_device)
 
