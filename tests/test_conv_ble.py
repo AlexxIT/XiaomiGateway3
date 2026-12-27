@@ -394,7 +394,17 @@ def test_18051():
     device = XDevice(18051)
 
     p = device.decode({"eid": 22038, "edata": "05"})
-    assert p == {"unknown": "05"}
+    assert p == {"action": "stillness", "last_stillness_duration": 5}
+    assert device.decode(
+        {"siid": 5, "eiid": 1022, "arguments": [{"piid": 1, "value": 5}]}
+    ) == p
+    assert device.decode(
+        {"siid": 5, "eiid": 1022, "arguments": []}
+    ) == {"action": "stillness"}
+    assert device.decode({"eid": 22038, "edata": "ff"}) == {
+        "action": "stillness", "last_stillness_duration": 255
+    }
+    assert device.decode({"siid": 5, "piid": 1, "value": 5}) == {}
     p = device.decode({"eid": 18437, "edata": "00c01e44"})
     assert p == {"illuminance": 635}
     p = device.decode({"eid": 18510, "edata": "02"})

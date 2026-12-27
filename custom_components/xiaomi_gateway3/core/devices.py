@@ -1830,13 +1830,17 @@ DEVICES += [{
         BLEByteConv("battery", mi=19459),  # uint8
         BLEByteConv("has_someone_duration", mi=18513),  # uint8
         BLEByteConv("no_one_duration", mi=18514),  # uint8
-        BaseConv("unknown", mi=22038),
+        # Stillness event with duration in minutes (see #1506)
+        ConstConv("action", mi=22038, value="stillness"),
+        BLEByteConv("last_stillness_duration", mi=22038),
         # miot spec
         BoolConv("occupancy", "binary_sensor", mi="2.p.1078"),
         BaseConv("illuminance", "sensor", mi="2.p.1005"),
         BaseConv("battery", "sensor", mi="3.p.1003", entity=ENTITY_LAZY),
         BaseConv("has_someone_duration", "sensor", mi="2.p.1081", entity=ENTITY_DISABLED),
         BaseConv("no_one_duration", "sensor", mi="2.p.1082", entity=ENTITY_DISABLED),
+        ConstConv("action", "sensor", mi="5.e.1022", value="stillness"),
+        MathConv("last_stillness_duration", "sensor", mi="5.e.1022.p.1", min=0, max=255, entity={"lazy": True, "units": UNIT_MINUTES}),
     ],
 }, {
     # https://home.miot-spec.com/spec/linp.motion.hs1bb2
