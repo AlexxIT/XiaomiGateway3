@@ -70,6 +70,25 @@ def test_22819():
     ]
 
 
+def test_22819_settings():
+    device = XDevice(22819, did="123")
+    assert device.decode([
+        {"siid": 5, "piid": 21, "value": 100},
+        {"siid": 6, "piid": 7, "value": False},
+    ]) == {"very_dark_brightness": 100, "remote_control": False}
+    assert device.decode({"siid": 5, "piid": 21, "value": 0}) == {}
+    assert device.decode({"siid": 5, "piid": 21, "value": 101}) == {}
+    # Remote pairing is a separate property.
+    assert device.decode({"siid": 6, "piid": 1, "value": True}) == {}
+    assert device.encode({"very_dark_brightness": 1, "remote_control": True}) == {
+        "method": "set_properties",
+        "params": [
+            {"did": "123", "siid": 5, "piid": 21, "value": 1},
+            {"did": "123", "siid": 6, "piid": 7, "value": True},
+        ],
+    }
+
+
 def test_3129():
     device = XDevice(3129, did=123)
 

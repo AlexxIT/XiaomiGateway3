@@ -2875,6 +2875,8 @@ DEVICES += [{
         MapConv("power_on_state", "select", mi="2.p.9", map={0: "Default", 1: "On", 2: "Off"}),
         BaseConv("flex_switch", "switch", mi="2.p.12", entity=ENTITY_CONFIG),
         BaseConv("night_light_switch", "switch", mi="2.p.13", entity=ENTITY_CONFIG),
+        MathConv("very_dark_brightness", "number", mi="5.p.21", min=1, max=100, entity=ENTITY_CONFIG),
+        BaseConv("remote_control", "switch", mi="6.p.7", entity=ENTITY_CONFIG),
     ],
 }, {
     17048: ["NOVO", "Smart curtain", "novo.curtain.k25"],

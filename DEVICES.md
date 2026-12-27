@@ -563,7 +563,7 @@ Total devices: 285
 |ZiQing|IZQ Presence Sensor Lite|IZQ-24, izq.sensor_occupy.24|occupancy, no_one_determine_time, has_someone_duration, idle_time, illuminance, distance, led, pir, detect_range, enterin_confirm_time, occupancy_status|
 |Zxgs|Mesh Two Color Scene Light|zxgs.light.bdcl01|light|
 |iCLICK|Mi Bridge|best.remote.mi001|action, scene|
-|seomsh|Mesh Lightstrip|wy0a02, seomsh.light.wy0a02|light, power_on_state, flex_switch, night_light_switch|
+|seomsh|Mesh Lightstrip|wy0a02, seomsh.light.wy0a02|light, power_on_state, flex_switch, night_light_switch, very_dark_brightness, remote_control|
 |seomsh|星月影智能磁吸灯|wy0a03, seomsh.light.wy0a03|light|
 |seomsh|星月影智能筒射灯|wy0a01, seomsh.light.wy0a01|light|
 |~|Intelligent On-off Device(Mesh)|iot.switch.tdq3|switch, fault, power_on_state, led, double_click_close, local_timing, jog_mode, child_lock, rocker_switch|
