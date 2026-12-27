@@ -406,7 +406,7 @@ Total devices: 284
 |Linptech|Linptech Wall Switch QH2DB8|linp.switch.qh2db8|channel_1, channel_2, channel_3, wireless_1, wireless_2, wireless_3, action, occupy|
 |Linptech|Mesh Triple Wall Switch (no N)|QE1SB-W3(MI), linp.switch.q4s3|channel_1, channel_2, channel_3, wireless_1, wireless_2, wireless_3, led, compatible_mode, action|
 |Linptech|Mini Curtain Motor|linp.curtain.ec1db|curtain, illuminance, wakeup, wakeup_state, speed, wakeup_position, wakeup_duration|
-|Linptech|Presence Sensor ES1|ES1ZB, linp.sensor_occupy.hb01|occupancy, distance, illuminance, action, occupancy_duration, not_occupancy_duration, occupancy_timeout, induction_range, approach_distance, led|
+|Linptech|Presence Sensor ES1|ES1ZB, linp.sensor_occupy.hb01|occupancy, distance, illuminance, action, occupancy_duration, not_occupancy_duration, occupancy_timeout, induction_range, approach_distance, led, occupancy_delay, sensitivity, approach_event|
 |Linptech|Quadruple Wall Switch QT1|linp.switch.qt1db4|channel_1, channel_2, channel_3, channel_4, wireless_1, wireless_2, wireless_3, wireless_4, led, action, touch, brightness_white, brightness_orange|
 |Linptech|Single Wall Switch QT1|linp.switch.qt1db1|switch, wireless, led, action, touch, brightness_white, brightness_orange|
 |Linptech|Single Wall Switch T1|linp.switch.t2dbw1|switch, mode, action, led, brightness_white, brightness_orange|
