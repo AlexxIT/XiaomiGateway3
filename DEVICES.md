@@ -480,14 +480,14 @@ Total devices: 284
 |Xiaomi|Curtain Motor|MJSGCLBL01LM, lumi.curtain.hmcn02|motor, battery, light, motor_reverse, battery_charging, identify|
 |Xiaomi|Curtain Motor|MJZNCL02LM, lumi.curtain.acn006|motor, battery, battery_charging, motor_reverse|
 |Xiaomi|Door Lock M20|loock.lock.t2v1|action, contact, battery, lock, door|
-|Xiaomi|Electrical Outlet|ZNCZ01ZM, zimi.plug.zncz01|outlet, working_time, power, led, power_protect, power_value|
+|Xiaomi|Electrical Outlet|ZNCZ01ZM, zimi.plug.zncz01|outlet, working_time, power, led, power_protect, power_value, full_power_off|
 |Xiaomi|Light Group|mijia.light.group3|light|
 |Xiaomi|Mesh Bulb|MJDP09YL, yeelink.light.mbulb3|light, flex_switch, power_on_state|
 |Xiaomi|Mesh Double Wall Switch|DHKG02ZM, zimi.switch.dhkg02|channel_1, channel_2, led, wireless_1, wireless_2, action|
 |Xiaomi|Mesh Double Wall Switch|ZNKG02HL, isa.switch.kg02hl|channel_1, channel_2, humidity, temperature, wireless_1, wireless_2, child_lock, action|
 |Xiaomi|Mesh Double Wall Switch (with N)|XMQBKG02LM, lumi.switch.acn017|channel_1, channel_2, power, wireless_1, wireless_2, led, action|
 |Xiaomi|Mesh Downlight|MJTS01YL/MJTS003, yeelink.light.light3|light, flex_switch, power_on_state|
-|Xiaomi|Mesh Power Strip 2|XMZNCXB01QM, qmi.plug.psv3|switch, mode, chip_temperature, working_time, energy, power, voltage, current|
+|Xiaomi|Mesh Power Strip 2|XMZNCXB01QM, qmi.plug.psv3|switch, mode, chip_temperature, working_time, energy, power, voltage, current, countdown_time, countdown_remaining, countdown_enabled, led, buzzer|
 |Xiaomi|Mesh Single Wall Switch|ZNKG01HL, isa.switch.kg01hl|switch, humidity, temperature, wireless, child_lock, action|
 |Xiaomi|Mesh Triple Wall Switch|DHKG05, zimi.switch.dhkg05|channel_1, channel_2, channel_3, led, wireless_1, wireless_2, wireless_3, action, anti_flick|
 |Xiaomi|Mesh Triple Wall Switch|ZNKG03HL, ISA-KG03HL, isa.switch.kg03hl|channel_1, channel_2, channel_3, humidity, temperature, wireless_1, wireless_2, wireless_3, child_lock, action|

@@ -19,6 +19,47 @@ def test_outlet_working_time():
     assert XDevice(4896).decode({"siid": 2, "piid": 2, "value": 1}) == {"mode": 1}
 
 
+def test_3083_full_power_off():
+    device = XDevice(3083, did="123")
+    assert device.decode({"siid": 8, "piid": 1, "value": False}) == {
+        "full_power_off": False
+    }
+    assert device.encode({"full_power_off": True}) == {
+        "method": "set_properties",
+        "params": [{"did": "123", "siid": 8, "piid": 1, "value": True}],
+    }
+
+
+def test_4896_settings():
+    device = XDevice(4896, did="123")
+    assert device.decode([
+        {"siid": 4, "piid": 1, "value": 300},
+        {"siid": 4, "piid": 2, "value": 0},
+        {"siid": 4, "piid": 3, "value": False},
+        {"siid": 6, "piid": 1, "value": True},
+        {"siid": 6, "piid": 2, "value": True},
+    ]) == {
+        "countdown_time": 300, "countdown_remaining": 0,
+        "countdown_enabled": False, "led": True, "buzzer": True,
+    }
+    assert device.decode({"siid": 4, "piid": 1, "value": 0}) == {}
+    assert device.decode({"siid": 4, "piid": 2, "value": 86401}) == {}
+    assert device.encode_read({"countdown_remaining"}) == {
+        "method": "get_properties",
+        "params": [{"did": "123", "siid": 4, "piid": 2}],
+    }
+    for attr, siid, piid, value in (
+        ("countdown_time", 4, 1, 86400),
+        ("countdown_enabled", 4, 3, True),
+        ("led", 6, 1, False),
+        ("buzzer", 6, 2, False),
+    ):
+        assert device.encode({attr: value}) == {
+            "method": "set_properties",
+            "params": [{"did": "123", "siid": siid, "piid": piid, "value": value}],
+        }
+
+
 def test_es1():
     device = XDevice(10441)
 
