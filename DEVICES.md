@@ -503,7 +503,7 @@ Total devices: 284
 |Xiaomi|Xiaomi Smart Wall Outlet|XMZNCZ02LM, xiaomi.plug.mcn004|outlet, energy, power, power_consumption_accumulation_way, led, power_on_state|
 |Xiaomi|Xiaomi Smart Wall Outlet Pro|XMZNCZ01LM, xiaomi.plug.mcn001|outlet, power_on_state, fault, energy, power, power_consumption_accumulation_way, led, child_lock|
 |Xiaomi|Xiaomi Smart Wall Outlet Pro|XMZNCZ01LM, xiaomi.plug.mcn003|outlet, power_on_state, fault, energy, power, power_consumption_accumulation_way, led, child_lock|
-|Xiaomi|Xiaomi Smart Wall Switch (2 Gang)|XMS01BXS, xiaomi.switch.w2|action, switch_1, switch_2, indicator_light, switch_mode_1, switch_mode_2, sensor_mode_1, sensor_mode_2|
+|Xiaomi|Xiaomi Smart Wall Switch (2 Gang)|XMS01BXS, xiaomi.switch.w2|action, switch_1, switch_2, indicator_light, switch_mode_1, switch_mode_2, sensor_mode_1, sensor_mode_2, fault, anti_flicker, wiring_method, chip_temperature|
 |Xiaomi|Xiaomi Smart Wall Switch Pro (1 Gang)|XMQBKG04LM, xiaomi.switch.pro1|switch, action, fault, power, led|
 |Xiaomi|Xiaomi Smart Wall Switch Pro (1 Gang)|XMQBKG04LM, xiaomi.switch.wpro1|switch, action, fault, power, led|
 |Xiaomi|Xiaomi Smart Wall Switch Pro (2 Gang)|XMQBKG05LM, xiaomi.switch.pro2|channel_1, channel_2, action, fault, power, led|
