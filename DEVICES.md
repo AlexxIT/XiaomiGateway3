@@ -500,7 +500,7 @@ Total devices: 284
 |Xiaomi|Smart Aroma Diffuser|MJXFJ03XW, xiaomi.diffuser.02wh|diffuser, fragrance_duration, fragrance_interval, light, battery, battery_charging, auto_fragrance, auto_light, auto_light_off, action, fragrance_delivery|
 |Xiaomi|Smart Aroma Diffuser|MJXFJ03XW, xiaomi.diffuser.xw002|diffuser, fragrance_duration, fragrance_interval, light, battery, battery_charging, auto_fragrance, auto_light, auto_light_off, action, fragrance_delivery|
 |Xiaomi|Smart Scent Diffuser|xiaomi.diffuser.xw2iv|diffuser, fragrance_duration, fragrance_interval, light, battery, battery_charging, auto_fragrance, auto_light, auto_light_off, action, fragrance_delivery|
-|Xiaomi|Xiaomi Smart Wall Outlet|XMZNCZ02LM, xiaomi.plug.mcn004|outlet, energy, power, power_consumption_accumulation_way, led, power_on_state|
+|Xiaomi|Xiaomi Smart Wall Outlet|XMZNCZ02LM, xiaomi.plug.mcn004|outlet, fault, energy, power, power_consumption_accumulation_way, led, power_on_state, child_lock|
 |Xiaomi|Xiaomi Smart Wall Outlet Pro|XMZNCZ01LM, xiaomi.plug.mcn001|outlet, power_on_state, fault, energy, power, power_consumption_accumulation_way, led, child_lock|
 |Xiaomi|Xiaomi Smart Wall Outlet Pro|XMZNCZ01LM, xiaomi.plug.mcn003|outlet, power_on_state, fault, energy, power, power_consumption_accumulation_way, led, child_lock|
 |Xiaomi|Xiaomi Smart Wall Switch (2 Gang)|XMS01BXS, xiaomi.switch.w2|action, switch_1, switch_2, indicator_light, switch_mode_1, switch_mode_2, sensor_mode_1, sensor_mode_2|

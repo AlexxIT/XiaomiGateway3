@@ -5334,11 +5334,13 @@ DEVICES += [{
     22777: ["Xiaomi", "Xiaomi Smart Wall Outlet", "XMZNCZ02LM", "xiaomi.plug.mcn004"],
     "spec": [
         BaseConv("outlet", "switch", mi="2.p.1"),
+        MapConv("fault", "sensor", mi="2.p.3", map={0: "No Faults", 1: "Over Temperature", 2: "Overload", 3: "Overload And Overheat"}),
         MathConv("energy", "sensor", mi="3.p.1", multiply=1, round=2),
         MathConv("power", "sensor", mi="3.p.2", round=0),
         BoolConv("power_consumption_accumulation_way", "binary_sensor", mi="3.p.3"),
         BoolConv("led", "switch", mi="4.p.1"),  # uint8, config
         MapConv("power_on_state", "select", mi="2.p.2", map={0: "Default", 1: "Off", 2: "On"}),  # config
+        BaseConv("child_lock", "switch", mi="5.p.1"),  # config
     ],
 }, {
     25137: ["Linptech", "Human Presence Downlight", "LD6B-CW-T8R", "linp.light.ld6bcw"],
