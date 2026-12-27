@@ -39,6 +39,20 @@ def test_25417_gradient_times():
         }
 
 
+def test_25417_night_color_temp():
+    device = XDevice(25417, did="123")
+    for kelvin in (2700, 6500):
+        assert device.decode({"siid": 3, "piid": 11, "value": kelvin}) == {
+            "night_mode_color_temp": kelvin
+        }
+    assert device.decode({"siid": 3, "piid": 11, "value": 2699}) == {}
+    assert device.decode({"siid": 3, "piid": 11, "value": 6501}) == {}
+    assert device.encode({"night_mode_color_temp": 2800}) == {
+        "method": "set_properties",
+        "params": [{"did": "123", "siid": 3, "piid": 11, "value": 2800}],
+    }
+
+
 def test_17573():
     device = XDevice(17573)
 

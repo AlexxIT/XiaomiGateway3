@@ -5364,6 +5364,7 @@ DEVICES += [{
         MapConv("power_on_state", "select", mi="2.p.9", map={0: "Default", 1: "On", 2: "Off"}),
         MathConv("light_on_gradient_time", "number", mi="2.p.10", min=0, max=10, entity={"category": "config", "enabled": False, "units": UNIT_SECONDS}),
         MathConv("light_off_gradient_time", "number", mi="2.p.11", min=0, max=10, entity={"category": "config", "enabled": False, "units": UNIT_SECONDS}),
+        MathConv("night_mode_color_temp", "number", mi="3.p.11", min=2700, max=6500, entity={"category": "config", "enabled": False, "units": "K"}),
     ],
 }, {
     20447: ["GranwinIoT", "Mesh Smart Two-Button Switch", "giot.switch.v82ksm"],
