@@ -411,7 +411,7 @@ Total devices: 284
 |Linptech|Single Wall Switch QT1|linp.switch.qt1db1|switch, wireless, led, action, touch, brightness_white, brightness_orange|
 |Linptech|Single Wall Switch T1|linp.switch.t2dbw1|switch, mode, action, led, brightness_white, brightness_orange|
 |Linptech|Sliding Window Driver WD1|WD1, linp.wopener.wd1lb|motor, battery, security_mode, power_replenishment, realtime_current_in|
-|Linptech|Smart Downlight|LD6B-CW-T8, linp.light.ld5bcw|light, mode, power_on_state|
+|Linptech|Smart Downlight|LD6B-CW-T8, linp.light.ld5bcw|light, mode, power_on_state, light_on_gradient_time, light_off_gradient_time|
 |Linptech|Touch Screen Switch S5|S5DB, linp.switch.s5db|channel_1, wireless_1, channel_2, wireless_2, channel_3, wireless_3, virtual_switch_a, virtual_switch_b, virtual_switch_c, virtual_switch_d, action, night_mode, occupancy|
 |Linptech|Triple Wall Switch QT1|linp.switch.qt1db3|channel_1, channel_2, channel_3, wireless_1, wireless_2, wireless_3, led, touch, action, brightness_white, brightness_orange|
 |Linptech|Triple Wall Switch T1|linp.switch.t2dbw3|switch_1, switch_2, switch_3, mode_1, mode_2, mode_3, action, led, brightness_white, brightness_orange|
