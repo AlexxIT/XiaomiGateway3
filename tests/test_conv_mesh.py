@@ -1,6 +1,24 @@
 from custom_components.xiaomi_gateway3 import XDevice
 
 
+def test_outlet_working_time():
+    for model, piid, limit in ((3083, 2, 30), (4896, 4, 1440)):
+        device = XDevice(model, did="123")
+        assert device.encode_read({"working_time"}) == {
+            "method": "get_properties",
+            "params": [{"did": "123", "siid": 2, "piid": piid}],
+        }
+        for minutes in (0, 10, limit):
+            assert device.decode({"siid": 2, "piid": piid, "value": minutes}) == {
+                "working_time": minutes
+            }
+        for minutes in (-1, limit + 1):
+            assert device.decode({"siid": 2, "piid": piid, "value": minutes}) == {}
+        assert device.decode({"siid": 2, "piid": piid, "code": -4004}) == {}
+
+    assert XDevice(4896).decode({"siid": 2, "piid": 2, "value": 1}) == {"mode": 1}
+
+
 def test_es1():
     device = XDevice(10441)
 
