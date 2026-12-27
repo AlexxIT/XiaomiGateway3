@@ -241,7 +241,7 @@ Total devices: 126
 |Xiaomi|Viomi Kettle|V-SK152, yunmi.kettle.v7|power, state, temperature|
 |Xiaomi|Water Leak Detector 2|xiaomi.flood.oh83w|water_leak_bottom, water_leak_top, status, battery, event_type, cus_event_1, cus_event_2|
 |Xiaomi|Water Leak Sensor|SJWS01LM, lumi.flood.bmcn01|water_leak, battery, action|
-|Xiaomi|Wireless Button|XMWXKG01LM, lumi.remote.mcn001|action, battery|
+|Xiaomi|Wireless Button|XMWXKG01LM, lumi.remote.mcn001|action, battery, button_mode|
 |Xiaomi|Xiaomi Smart Door Lock 2 (Finger Vein Unlock)|XMZNMS03OD, xiaomi.lock.b03|battery, lock, door, method, operation_timestamp, position, lock_action, abnormal_condition_timestamp, doorbell_timestamp|
 |Xiaomi|ZenMeasure Clock|MHO-C303, miaomiaoce.clock.ht02|temperature, humidity, battery|
 |Xiaomi|ZenMeasure TH|MHO-C401, miaomiaoce.sensor_ht.h1|temperature, humidity, battery|

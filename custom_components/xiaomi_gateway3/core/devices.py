@@ -1761,11 +1761,15 @@ DEVICES += [{
         ConstConv("action", mi=19981, value=BUTTON_DOUBLE),
         ConstConv("action", mi=19982, value=BUTTON_HOLD),
         BLEByteConv("battery", "sensor", mi=18435, entity=ENTITY_LAZY),  # uint8
+        ConstConv("action", mi=18945, value="low_battery"),
+        BLEMapConv("button_mode", mi=19476, map={"00": "Multiple Click", "01": "Quick Single Click"}),
         # miot spec
         ConstConv("action", mi="3.e.1012", value=BUTTON_SINGLE),
         ConstConv("action", mi="3.e.1013", value=BUTTON_DOUBLE),
         ConstConv("action", mi="3.e.1014", value=BUTTON_HOLD),
         BaseConv("battery", mi="2.p.1003"),
+        ConstConv("action", mi="2.e.1001", value="low_battery"),
+        MapConv("button_mode", "sensor", mi="3.p.1020", map={0: "Multiple Click", 1: "Quick Single Click"}, entity=ENTITY_LAZY),
     ],
     # "ttl": "6h"  # battery every 6 hours
 }, {

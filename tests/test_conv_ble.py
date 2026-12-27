@@ -167,6 +167,21 @@ def test_9095():
     p = device.decode({"siid": 3, "eiid": 1014, "arguments": []})
     assert p == {"action": "hold"}
 
+    for value, mode in ((0, "Multiple Click"), (1, "Quick Single Click")):
+        assert device.decode({"eid": 19476, "edata": f"{value:02x}"}) == {
+            "button_mode": mode
+        }
+        assert device.decode({"siid": 3, "piid": 1020, "value": value}) == {
+            "button_mode": mode
+        }
+    assert device.decode({"eid": 19476, "edata": "02"}) == {}
+    assert device.decode({"siid": 3, "piid": 1020, "value": 2}) == {}
+    assert device.decode({"eid": 18945, "edata": ""}) == {"action": "low_battery"}
+    assert device.decode({"siid": 2, "eiid": 1001, "arguments": []}) == {
+        "action": "low_battery"
+    }
+    assert device.decode({"siid": 2, "piid": 1003, "value": 5}) == {"battery": 5}
+
 
 def test_10987():
     device = XDevice(10987)
