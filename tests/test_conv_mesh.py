@@ -43,6 +43,33 @@ def test_17573():
     assert p["params"] == [{"did": None, "piid": 4, "siid": 2, "value": 16776960}]
 
 
+def test_22819():
+    device = XDevice(22819, did="123")
+    assert device.decode([
+        {"siid": 2, "piid": 1, "value": True},
+        {"siid": 2, "piid": 2, "value": 100},
+        {"siid": 2, "piid": 3, "value": 5000},
+        {"siid": 2, "piid": 7, "value": 0},
+        {"siid": 2, "piid": 9, "value": 1},
+        {"siid": 2, "piid": 12, "value": False},
+        {"siid": 2, "piid": 13, "value": False},
+    ]) == {
+        "light": True, "brightness": 255, "color_temp": 200, "effect": "None",
+        "power_on_state": "On", "flex_switch": False, "night_light_switch": False,
+    }
+    assert device.decode({"siid": 2, "piid": 7, "value": 6}) == {}
+    for code, effect in ((4, "Day"), (7, "Warmth"), (23, "Rhythm")):
+        assert device.decode({"siid": 2, "piid": 7, "value": code}) == {"effect": effect}
+        assert device.encode({"effect": effect}) == {
+            "method": "set_properties",
+            "params": [{"did": "123", "siid": 2, "piid": 7, "value": code}],
+        }
+    assert device.encode({"brightness": 128, "color_temp": 250})["params"] == [
+        {"did": "123", "siid": 2, "piid": 2, "value": 50},
+        {"did": "123", "siid": 2, "piid": 3, "value": 4000},
+    ]
+
+
 def test_3129():
     device = XDevice(3129, did=123)
 

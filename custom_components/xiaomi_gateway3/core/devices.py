@@ -2860,6 +2860,23 @@ DEVICES += [{
         ColorTempKelvin("color_temp", mi="2.p.3", mink=2700, maxk=6000),
     ]
 }, {
+    22819: ["seomsh", "Mesh Lightstrip", "wy0a02", "seomsh.light.wy0a02"],
+    "spec": [
+        BaseConv("light", "light", mi="2.p.1"),
+        BrightnessConv("brightness", mi="2.p.2", max=100),
+        ColorTempKelvin("color_temp", mi="2.p.3", mink=2700, maxk=6500),
+        MapConv("effect", mi="2.p.7", map={
+            0: "None", 4: "Day", 5: "Night", 7: "Warmth", 8: "TV",
+            9: "Reading", 10: "Computer", 11: "Hospitality", 12: "Entertainment",
+            13: "Wake Up", 14: "Dusk", 15: "Sleep", 16: "Scene 1", 17: "Scene 2",
+            18: "Scene 3", 19: "Scene 4", 20: "Eye Protection", 21: "Breath",
+            22: "Beat", 23: "Rhythm",
+        }),
+        MapConv("power_on_state", "select", mi="2.p.9", map={0: "Default", 1: "On", 2: "Off"}),
+        BaseConv("flex_switch", "switch", mi="2.p.12", entity=ENTITY_CONFIG),
+        BaseConv("night_light_switch", "switch", mi="2.p.13", entity=ENTITY_CONFIG),
+    ],
+}, {
     17048: ["NOVO", "Smart curtain", "novo.curtain.k25"],
     "spec": [
         MapConv("motor", "cover", mi="2.p.1", map={0: "close", 1: "open", 2: "stop"}),
