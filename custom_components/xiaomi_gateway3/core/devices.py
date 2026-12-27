@@ -6001,10 +6001,7 @@ DEVICES += [{
     35413: ["JuYouGuang", "Mesh 2.0 Lightstrip", "jygzm.light.wy0a01"],
     "spec": [
         BaseConv("light", "light", mi="2.p.1"),
-        MapConv(
-            "brightness", mi="2.p.2",
-            map={percent: round(percent * 255 / 100) for percent in range(1, 101)},
-        ),
+        BrightnessConv("brightness", mi="2.p.2", max=100),
         ColorTempKelvin("color_temp", mi="2.p.3", mink=2700, maxk=6500),
         MapConv(
             "mode", "select", mi="2.p.7", entity={"enabled": False},
