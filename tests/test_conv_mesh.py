@@ -102,6 +102,29 @@ def test_es1_induction_range():
     assert p["params"] == [{"did": None, "piid": 2, "siid": 3, "value": 15}]
 
 
+def test_21607():
+    device = XDevice(21607, did="123")
+    assert device.decode([
+        {"siid": 2, "piid": 3, "value": 0},
+        {"siid": 2, "piid": 4, "value": False},
+        {"siid": 2, "piid": 6, "value": 0},
+        {"siid": 2, "piid": 7, "value": 16},
+    ]) == {
+        "fault": "No Faults", "anti_flicker": False,
+        "wiring_method": "No Neutral", "chip_temperature": 16,
+    }
+    assert device.decode({"siid": 2, "piid": 6, "value": 1}) == {
+        "wiring_method": "Neutral Wire"
+    }
+    assert device.decode({"siid": 2, "piid": 3, "value": 2}) == {"fault": "Overload"}
+    assert device.decode({"siid": 2, "piid": 3, "value": 4}) == {}
+    assert device.decode({"siid": 2, "piid": 7, "value": 101}) == {}
+    assert device.encode({"anti_flicker": True}) == {
+        "method": "set_properties",
+        "params": [{"did": "123", "siid": 2, "piid": 4, "value": True}],
+    }
+
+
 def test_11724():
     device = XDevice(11724)
 

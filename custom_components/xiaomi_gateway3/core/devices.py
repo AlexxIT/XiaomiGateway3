@@ -5348,6 +5348,10 @@ DEVICES += [{
         MapConv("switch_mode_2", "select", mi="3.p.2", map={0: "Wired And Wireless", 1: "Wireless"}),
         MapConv("sensor_mode_1", "select", mi="4.p.1", map={0: "Quick Singel Click", 1: "Multiple Click"}),
         MapConv("sensor_mode_2", "select", mi="5.p.1", map={0: "Quick Singel Click", 1: "Multiple Click"}),
+        MapConv("fault", "sensor", mi="2.p.3", map={0: "No Faults", 1: "Over Temperature", 2: "Overload", 3: "UnderVol"}),
+        BaseConv("anti_flicker", "switch", mi="2.p.4", entity=ENTITY_CONFIG),
+        MapConv("wiring_method", "sensor", mi="2.p.6", map={0: "No Neutral", 1: "Neutral Wire"}, entity=ENTITY_DIAGNOSTIC),
+        MathConv("chip_temperature", "sensor", mi="2.p.7", min=-30, max=100),
     ],
 }, {
     8038: ["Panasonic", "Panasonic Ceiling Fan Light", "pmfbj.light.lz8321"],
