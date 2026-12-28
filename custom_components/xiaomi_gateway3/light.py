@@ -39,8 +39,8 @@ def color_temp(value: int | None) -> int | None:
 
 class XLight(XEntity, LightEntity, RestoreEntity):
     _attr_color_temp_kelvin: int | None = None
-    _attr_max_color_temp_kelvin: int | None = 2700
-    _attr_min_color_temp_kelvin: int | None = 6500
+    _attr_max_color_temp_kelvin: int | None = 6500
+    _attr_min_color_temp_kelvin: int | None = 2700
 
     def on_init(self):
         only_mode = ColorMode.ONOFF
