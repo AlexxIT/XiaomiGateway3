@@ -114,6 +114,8 @@ class SQLite:
     def read_db_header(self):
         assert self.read(16) == b"SQLite format 3\0", "Wrong file signature"
         self.page_size = self.read_int(2)
+        if self.page_size == 1:
+            self.page_size = 65536
 
     def read_page(self, page_num: int):
         self.pos = 100 if page_num == 0 else self.page_size * page_num
