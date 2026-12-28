@@ -49,9 +49,8 @@ class OpenMiioGateway(XGateway):
         self.miio_ack[cid] = fut
 
         payload = {"id": cid, "method": method, "params": params}
-        await self.mqtt.publish("miio/command", payload)
-
         try:
+            await self.mqtt.publish("miio/command", payload)
             await asyncio.wait_for(self.miio_ack[cid], timeout)
         except asyncio.TimeoutError:
             return None
