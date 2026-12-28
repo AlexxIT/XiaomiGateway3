@@ -38,7 +38,7 @@ class MeshGateway(XGateway):
                     model = row[2]
                     device = self.init_device(model, did=did, type=GROUP)
                 # update childs of device
-                device.extra["childs"] = childs.get(row[1])
+                device.extra["childs"] = childs.get(row[1], [])
                 self.add_device(device)
 
         except Exception as e:
