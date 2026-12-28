@@ -179,7 +179,7 @@ async def get_lan_key(host: str, token: str):
         random.choice("abcdefghijklmnopqrstuvwxyz01234567890") for _ in range(16)
     )
     resp = await device.send("set_lumi_dpf_aes_key", [key])
-    if resp.get("result") == ["ok"]:
+    if resp and resp.get("result") == ["ok"]:
         return key
     return "Can't update gateway key"
 
@@ -209,7 +209,7 @@ async def enable_bslamp2_lan(host: str, token: str):
     if resp.get("result") == ["1"]:
         return "Already enabled"
     resp = await device.send("set_ps", ["cfg_lan_ctrl", "1"])
-    if resp.get("result") == ["ok"]:
+    if resp and resp.get("result") == ["ok"]:
         return "Enabled"
     return "Can't enable LAN"
 
