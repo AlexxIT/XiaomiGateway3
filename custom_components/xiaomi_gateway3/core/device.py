@@ -216,7 +216,7 @@ class XDevice:
 
     def dispatch(self, data: dict):
         """Notify all listeners with new data."""
-        for handler in self.listeners:
+        for handler in self.listeners[:]:
             handler(data)
 
     def remove_listener(self, handler: Callable):
