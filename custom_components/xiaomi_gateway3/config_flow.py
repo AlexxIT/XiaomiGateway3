@@ -160,12 +160,15 @@ class FlowHandler(ConfigFlow, domain=DOMAIN):
 
             # check gateway, key is optional
             info = await core_utils.gateway_info(**user_input)
-            if "error" not in info:
+            if not info:
+                errors = {"base": "cant_connect"}
+            elif "error" not in info:
                 return self.async_create_entry(
                     title=user_input["host"], data={}, options=user_input
                 )
 
-            errors = {"base": info["error"]}
+            else:
+                errors = {"base": info["error"]}
         else:
             errors = None
 
