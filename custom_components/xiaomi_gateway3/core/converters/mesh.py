@@ -39,7 +39,7 @@ class GiotTimePatternConv(BaseConv):
         Encoded: 23591044
     """
 
-    pattern = "^[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]$"
+    pattern = "^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$"
 
     def decode(self, device: "XDevice", payload: dict, value: int):
         value = f"{value:08d}"

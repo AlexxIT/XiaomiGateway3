@@ -159,7 +159,7 @@ class AqaraDNDTimeConv(BaseConv):
             00010111 = 23 <START_HOUR>
     """
 
-    pattern = "^[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]$"
+    pattern = "^([01][0-9]|2[0-3]):[0-5][0-9]-([01][0-9]|2[0-3]):[0-5][0-9]$"
 
     def decode(self, device: "XDevice", payload: dict, v: int):
         payload[self.attr] = (
