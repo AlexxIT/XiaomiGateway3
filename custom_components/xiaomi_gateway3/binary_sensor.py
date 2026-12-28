@@ -19,10 +19,12 @@ class XBinarySensor(XEntity, BinarySensorEntity, RestoreEntity):
     """Basic binary_sensor with invert_state support."""
 
     def set_state(self, data: dict):
-        self._attr_is_on = not data[self.attr] if self.invert else data[self.attr]
+        value = data[self.attr]
+        self._attr_is_on = not value if value is not None and self.invert else value
 
     def get_state(self) -> dict:
-        return {self.attr: not self._attr_is_on if self.invert else self._attr_is_on}
+        value = self._attr_is_on
+        return {self.attr: not value if value is not None and self.invert else value}
 
     @cached_property
     def invert(self) -> bool:
