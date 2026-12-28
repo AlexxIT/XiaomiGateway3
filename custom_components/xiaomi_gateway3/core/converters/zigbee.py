@@ -624,6 +624,30 @@ class ZHueDimmerLevelConv(ZConverter):
         pass
 
 
+class ZIkeaShortcutOnConv(ZConverter):
+    cluster_id = OnOff.cluster_id
+    command_id = OnOff.ServerCommandDefs.on.id
+
+    def decode(self, device: "XDevice", payload: dict, value: dict):
+        if value.get("cluster_command_id") == self.command_id:
+            payload[self.attr] = BUTTON_SINGLE
+
+    def encode_read(self, device: "XDevice", payload: dict):
+        pass
+
+
+class ZIkeaShortcutLevelConv(ZConverter):
+    cluster_id = LevelControl.cluster_id
+    command_id = LevelControl.ServerCommandDefs.move_with_on_off.id
+
+    def decode(self, device: "XDevice", payload: dict, value: dict):
+        if value.get("cluster_command_id") == self.command_id:
+            payload[self.attr] = BUTTON_HOLD
+
+    def encode_read(self, device: "XDevice", payload: dict):
+        pass
+
+
 class ZLumiBrightness(BaseConv):
     """Converter decode and read data in Lumi format for support heartbeats.
     But encode data in Zigbee format for support transition.

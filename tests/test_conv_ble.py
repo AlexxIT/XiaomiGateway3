@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from custom_components.xiaomi_gateway3 import XDevice
 
 
@@ -99,7 +101,7 @@ def test_1694():
         "message": "Unlock inside the door",
         "method": "manual",
         "method_id": 10,
-        "timestamp": "2022-07-12T20:26:16",
+        "timestamp": datetime.fromtimestamp(1657646776).isoformat(),
     }
 
     p = device.decode({"eid": 7, "edata": "00c5aecd62"})
@@ -108,7 +110,7 @@ def test_1694():
         "action_id": 0,
         "contact": True,
         "message": "Door is open",
-        "timestamp": "2022-07-12T20:26:29",
+        "timestamp": datetime.fromtimestamp(1657646789).isoformat(),
     }
 
     p = device.decode({"eid": 7, "edata": "01cbaecd62"})
@@ -117,7 +119,7 @@ def test_1694():
         "action_id": 1,
         "contact": False,
         "message": "Door is closed",
-        "timestamp": "2022-07-12T20:26:35",
+        "timestamp": datetime.fromtimestamp(1657646795).isoformat(),
     }
 
     p = device.decode({"eid": 11, "edata": "2002000180c4aecd62"})
@@ -129,7 +131,7 @@ def test_1694():
         "message": "Unlock outside the door",
         "method": "biological",
         "method_id": 2,
-        "timestamp": "2022-07-12T20:26:28",
+        "timestamp": datetime.fromtimestamp(1657646788).isoformat(),
     }
 
     p = device.decode({"eid": 6, "edata": "ffffffff00"})
@@ -166,6 +168,21 @@ def test_9095():
     assert p == {"action": "double"}
     p = device.decode({"siid": 3, "eiid": 1014, "arguments": []})
     assert p == {"action": "hold"}
+
+    for value, mode in ((0, "Multiple Click"), (1, "Quick Single Click")):
+        assert device.decode({"eid": 19476, "edata": f"{value:02x}"}) == {
+            "button_mode": mode
+        }
+        assert device.decode({"siid": 3, "piid": 1020, "value": value}) == {
+            "button_mode": mode
+        }
+    assert device.decode({"eid": 19476, "edata": "02"}) == {}
+    assert device.decode({"siid": 3, "piid": 1020, "value": 2}) == {}
+    assert device.decode({"eid": 18945, "edata": ""}) == {"action": "low_battery"}
+    assert device.decode({"siid": 2, "eiid": 1001, "arguments": []}) == {
+        "action": "low_battery"
+    }
+    assert device.decode({"siid": 2, "piid": 1003, "value": 5}) == {"battery": 5}
 
 
 def test_10987():
@@ -394,7 +411,17 @@ def test_18051():
     device = XDevice(18051)
 
     p = device.decode({"eid": 22038, "edata": "05"})
-    assert p == {"unknown": "05"}
+    assert p == {"action": "stillness", "last_stillness_duration": 5}
+    assert device.decode(
+        {"siid": 5, "eiid": 1022, "arguments": [{"piid": 1, "value": 5}]}
+    ) == p
+    assert device.decode(
+        {"siid": 5, "eiid": 1022, "arguments": []}
+    ) == {"action": "stillness"}
+    assert device.decode({"eid": 22038, "edata": "ff"}) == {
+        "action": "stillness", "last_stillness_duration": 255
+    }
+    assert device.decode({"siid": 5, "piid": 1, "value": 5}) == {}
     p = device.decode({"eid": 18437, "edata": "00c01e44"})
     assert p == {"illuminance": 635}
     p = device.decode({"eid": 18510, "edata": "02"})
@@ -424,7 +451,7 @@ def test_8154():
         "message": "Unlock outside the door",
         "method": "biological",
         "method_id": 2,
-        "timestamp": "2024-04-27T07:13:43",
+        "timestamp": datetime.fromtimestamp(1714191223).isoformat(),
     }
     p = device.decode({"eid": 7, "edata": "017F7B2C66"})
     assert p == {
@@ -432,7 +459,7 @@ def test_8154():
         "action_id": 1,
         "contact": False,
         "message": "Door is closed",
-        "timestamp": "2024-04-27T07:13:51",
+        "timestamp": datetime.fromtimestamp(1714191231).isoformat(),
     }
     p = device.decode({"eid": 4111, "edata": "01"})
     assert p == {"door": False}
@@ -513,3 +540,30 @@ def test_18628():
     p = device.decode({"eid": 22022, "edata": "29fbb46a"})
     assert p.pop("timestamp")
     assert p == {"action": "doorbell"}
+
+
+def test_25461_leak_events():
+    device = XDevice(25461)
+    for code, event, probe, wet in (
+        (0, "Water Immersion Alarm", "water_leak_bottom", True),
+        (1, "Flood Relief", "water_leak_bottom", False),
+        (2, "Water Alarm", "water_leak_top", True),
+        (3, "Water Removal", "water_leak_top", False),
+    ):
+        expected = {"event_type": event, probe: wet}
+        report = {"siid": 2, "eiid": 1104, "arguments": [{"piid": 4, "value": code}]}
+        assert device.decode(report) == expected
+        assert device.decode({"eid": 19048, "edata": f"{code:02x}"}) == expected
+
+    assert device.decode({"eid": 19048, "edata": "ff"}) == {}
+    assert device.decode({"siid": 2, "eiid": 1104, "arguments": []}) == {}
+
+
+def test_25461_properties():
+    device = XDevice(25461)
+    assert device.decode({"siid": 2, "piid": 1006, "value": True}) == {
+        "water_leak_bottom": True
+    }
+    assert device.decode({"eid": 18555, "edata": "00"}) == {"water_leak_top": False}
+    for eid in (1003, 19459):
+        assert device.decode({"eid": eid, "edata": "4b"}) == {"battery": 75}

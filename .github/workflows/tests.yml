@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: HA ${{ matrix.homeassistant-version }} / Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - homeassistant-version: "2023.2"
+            python-version: "3.10"
+          - homeassistant-version: "latest"
+            python-version: "3.14"
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: AlexxIT/actions/test-homeassistant@v1
+        with:
+          homeassistant-version: ${{ matrix.homeassistant-version }}

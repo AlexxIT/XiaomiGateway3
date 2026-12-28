@@ -1,6 +1,6 @@
 # Supported devices
 
-Total devices: 563
+Total devices: 564
 
 ## Supported Gateways
 
@@ -213,7 +213,7 @@ Total devices: 126
 |Xiaomi|Mosquito Repellent|WX08ZM, zimi.mosq.v1|*|
 |Xiaomi|Motion Sensor 2|RTCGQ02LM, lumi.motion.bmgl01|motion, light, battery, idle_time|
 |Xiaomi|Night Light 2|MJYD02YL-A, yeelink.light.nl1|motion, light, battery, idle_time|
-|Xiaomi|Occupancy Sensor|XMOSB01XS, xiaomi.sensor_occupy.03|occupancy, illuminance, battery, has_someone_duration, no_one_duration|
+|Xiaomi|Occupancy Sensor|XMOSB01XS, xiaomi.sensor_occupy.03|occupancy, illuminance, battery, has_someone_duration, no_one_duration, action, last_stillness_duration|
 |Xiaomi|Pet Drinking Fountain|xiaomi.pet_waterer.002|out_water_mode, out_water_param, device_fault, day_out_water_times, water_shortage_status, filter_life_level, battery_level|
 |Xiaomi|Qingping Door Sensor|CGH1, cgllc.magnet.hodor|*|
 |Xiaomi|Qingping Motion Sensor|CGPR1, cgllc.motion.cgpr1|motion, illuminance, battery, idle_time, light|
@@ -241,7 +241,7 @@ Total devices: 126
 |Xiaomi|Viomi Kettle|V-SK152, yunmi.kettle.v7|power, state, temperature|
 |Xiaomi|Water Leak Detector 2|xiaomi.flood.oh83w|water_leak_bottom, water_leak_top, status, battery, event_type, cus_event_1, cus_event_2|
 |Xiaomi|Water Leak Sensor|SJWS01LM, lumi.flood.bmcn01|water_leak, battery, action|
-|Xiaomi|Wireless Button|XMWXKG01LM, lumi.remote.mcn001|action, battery|
+|Xiaomi|Wireless Button|XMWXKG01LM, lumi.remote.mcn001|action, battery, button_mode|
 |Xiaomi|Xiaomi Smart Door Lock 2 (Finger Vein Unlock)|XMZNMS03OD, xiaomi.lock.b03|battery, lock, door, method, operation_timestamp, position, lock_action, abnormal_condition_timestamp, doorbell_timestamp|
 |Xiaomi|ZenMeasure Clock|MHO-C303, miaomiaoce.clock.ht02|temperature, humidity, battery|
 |Xiaomi|ZenMeasure TH|MHO-C401, miaomiaoce.sensor_ht.h1|temperature, humidity, battery|
@@ -309,7 +309,7 @@ Total devices: 42
 
 ## Supported Xiaomi Mesh
 
-Total devices: 284
+Total devices: 285
 
 |Brand|Name|Model|Entities|
 |---|---|---|---|
@@ -406,12 +406,12 @@ Total devices: 284
 |Linptech|Linptech Wall Switch QH2DB8|linp.switch.qh2db8|channel_1, channel_2, channel_3, wireless_1, wireless_2, wireless_3, action, occupy|
 |Linptech|Mesh Triple Wall Switch (no N)|QE1SB-W3(MI), linp.switch.q4s3|channel_1, channel_2, channel_3, wireless_1, wireless_2, wireless_3, led, compatible_mode, action|
 |Linptech|Mini Curtain Motor|linp.curtain.ec1db|curtain, illuminance, wakeup, wakeup_state, speed, wakeup_position, wakeup_duration|
-|Linptech|Presence Sensor ES1|ES1ZB, linp.sensor_occupy.hb01|occupancy, distance, illuminance, action, occupancy_duration, not_occupancy_duration, occupancy_timeout, induction_range, approach_distance, led|
+|Linptech|Presence Sensor ES1|ES1ZB, linp.sensor_occupy.hb01|occupancy, distance, illuminance, action, occupancy_duration, not_occupancy_duration, occupancy_timeout, induction_range, approach_distance, led, occupancy_delay, sensitivity, approach_event|
 |Linptech|Quadruple Wall Switch QT1|linp.switch.qt1db4|channel_1, channel_2, channel_3, channel_4, wireless_1, wireless_2, wireless_3, wireless_4, led, action, touch, brightness_white, brightness_orange|
 |Linptech|Single Wall Switch QT1|linp.switch.qt1db1|switch, wireless, led, action, touch, brightness_white, brightness_orange|
 |Linptech|Single Wall Switch T1|linp.switch.t2dbw1|switch, mode, action, led, brightness_white, brightness_orange|
 |Linptech|Sliding Window Driver WD1|WD1, linp.wopener.wd1lb|motor, battery, security_mode, power_replenishment, realtime_current_in|
-|Linptech|Smart Downlight|LD6B-CW-T8, linp.light.ld5bcw|light, mode, power_on_state|
+|Linptech|Smart Downlight|LD6B-CW-T8, linp.light.ld5bcw|light, mode, power_on_state, light_on_gradient_time, light_off_gradient_time, night_mode_color_temp|
 |Linptech|Touch Screen Switch S5|S5DB, linp.switch.s5db|channel_1, wireless_1, channel_2, wireless_2, channel_3, wireless_3, virtual_switch_a, virtual_switch_b, virtual_switch_c, virtual_switch_d, action, night_mode, occupancy|
 |Linptech|Triple Wall Switch QT1|linp.switch.qt1db3|channel_1, channel_2, channel_3, wireless_1, wireless_2, wireless_3, led, touch, action, brightness_white, brightness_orange|
 |Linptech|Triple Wall Switch T1|linp.switch.t2dbw3|switch_1, switch_2, switch_3, mode_1, mode_2, mode_3, action, led, brightness_white, brightness_orange|
@@ -480,14 +480,14 @@ Total devices: 284
 |Xiaomi|Curtain Motor|MJSGCLBL01LM, lumi.curtain.hmcn02|motor, battery, light, motor_reverse, battery_charging, identify|
 |Xiaomi|Curtain Motor|MJZNCL02LM, lumi.curtain.acn006|motor, battery, battery_charging, motor_reverse|
 |Xiaomi|Door Lock M20|loock.lock.t2v1|action, contact, battery, lock, door|
-|Xiaomi|Electrical Outlet|ZNCZ01ZM, zimi.plug.zncz01|outlet, power, led, power_protect, power_value|
+|Xiaomi|Electrical Outlet|ZNCZ01ZM, zimi.plug.zncz01|outlet, working_time, power, led, power_protect, power_value, full_power_off|
 |Xiaomi|Light Group|mijia.light.group3|light|
 |Xiaomi|Mesh Bulb|MJDP09YL, yeelink.light.mbulb3|light, flex_switch, power_on_state|
 |Xiaomi|Mesh Double Wall Switch|DHKG02ZM, zimi.switch.dhkg02|channel_1, channel_2, led, wireless_1, wireless_2, action|
 |Xiaomi|Mesh Double Wall Switch|ZNKG02HL, isa.switch.kg02hl|channel_1, channel_2, humidity, temperature, wireless_1, wireless_2, child_lock, action|
 |Xiaomi|Mesh Double Wall Switch (with N)|XMQBKG02LM, lumi.switch.acn017|channel_1, channel_2, power, wireless_1, wireless_2, led, action|
 |Xiaomi|Mesh Downlight|MJTS01YL/MJTS003, yeelink.light.light3|light, flex_switch, power_on_state|
-|Xiaomi|Mesh Power Strip 2|XMZNCXB01QM, qmi.plug.psv3|switch, mode, chip_temperature, energy, power, voltage, current|
+|Xiaomi|Mesh Power Strip 2|XMZNCXB01QM, qmi.plug.psv3|switch, mode, chip_temperature, working_time, energy, power, voltage, current, countdown_time, countdown_remaining, countdown_enabled, led, buzzer|
 |Xiaomi|Mesh Single Wall Switch|ZNKG01HL, isa.switch.kg01hl|switch, humidity, temperature, wireless, child_lock, action|
 |Xiaomi|Mesh Triple Wall Switch|DHKG05, zimi.switch.dhkg05|channel_1, channel_2, channel_3, led, wireless_1, wireless_2, wireless_3, action, anti_flick|
 |Xiaomi|Mesh Triple Wall Switch|ZNKG03HL, ISA-KG03HL, isa.switch.kg03hl|channel_1, channel_2, channel_3, humidity, temperature, wireless_1, wireless_2, wireless_3, child_lock, action|
@@ -500,10 +500,10 @@ Total devices: 284
 |Xiaomi|Smart Aroma Diffuser|MJXFJ03XW, xiaomi.diffuser.02wh|diffuser, fragrance_duration, fragrance_interval, light, battery, battery_charging, auto_fragrance, auto_light, auto_light_off, action, fragrance_delivery|
 |Xiaomi|Smart Aroma Diffuser|MJXFJ03XW, xiaomi.diffuser.xw002|diffuser, fragrance_duration, fragrance_interval, light, battery, battery_charging, auto_fragrance, auto_light, auto_light_off, action, fragrance_delivery|
 |Xiaomi|Smart Scent Diffuser|xiaomi.diffuser.xw2iv|diffuser, fragrance_duration, fragrance_interval, light, battery, battery_charging, auto_fragrance, auto_light, auto_light_off, action, fragrance_delivery|
-|Xiaomi|Xiaomi Smart Wall Outlet|XMZNCZ02LM, xiaomi.plug.mcn004|outlet, energy, power, power_consumption_accumulation_way, led, power_on_state|
+|Xiaomi|Xiaomi Smart Wall Outlet|XMZNCZ02LM, xiaomi.plug.mcn004|outlet, fault, energy, power, power_consumption_accumulation_way, led, power_on_state, child_lock|
 |Xiaomi|Xiaomi Smart Wall Outlet Pro|XMZNCZ01LM, xiaomi.plug.mcn001|outlet, power_on_state, fault, energy, power, power_consumption_accumulation_way, led, child_lock|
 |Xiaomi|Xiaomi Smart Wall Outlet Pro|XMZNCZ01LM, xiaomi.plug.mcn003|outlet, power_on_state, fault, energy, power, power_consumption_accumulation_way, led, child_lock|
-|Xiaomi|Xiaomi Smart Wall Switch (2 Gang)|XMS01BXS, xiaomi.switch.w2|action, switch_1, switch_2, indicator_light, switch_mode_1, switch_mode_2, sensor_mode_1, sensor_mode_2|
+|Xiaomi|Xiaomi Smart Wall Switch (2 Gang)|XMS01BXS, xiaomi.switch.w2|action, switch_1, switch_2, indicator_light, switch_mode_1, switch_mode_2, sensor_mode_1, sensor_mode_2, fault, anti_flicker, wiring_method, chip_temperature|
 |Xiaomi|Xiaomi Smart Wall Switch Pro (1 Gang)|XMQBKG04LM, xiaomi.switch.pro1|switch, action, fault, power, led|
 |Xiaomi|Xiaomi Smart Wall Switch Pro (1 Gang)|XMQBKG04LM, xiaomi.switch.wpro1|switch, action, fault, power, led|
 |Xiaomi|Xiaomi Smart Wall Switch Pro (2 Gang)|XMQBKG05LM, xiaomi.switch.pro2|channel_1, channel_2, action, fault, power, led|
@@ -563,6 +563,7 @@ Total devices: 284
 |ZiQing|IZQ Presence Sensor Lite|IZQ-24, izq.sensor_occupy.24|occupancy, no_one_determine_time, has_someone_duration, idle_time, illuminance, distance, led, pir, detect_range, enterin_confirm_time, occupancy_status|
 |Zxgs|Mesh Two Color Scene Light|zxgs.light.bdcl01|light|
 |iCLICK|Mi Bridge|best.remote.mi001|action, scene|
+|seomsh|Mesh Lightstrip|wy0a02, seomsh.light.wy0a02|light, power_on_state, flex_switch, night_light, very_dark_brightness, remote_control|
 |seomsh|星月影智能磁吸灯|wy0a03, seomsh.light.wy0a03|light|
 |seomsh|星月影智能筒射灯|wy0a01, seomsh.light.wy0a01|light|
 |~|Intelligent On-off Device(Mesh)|iot.switch.tdq3|switch, fault, power_on_state, led, double_click_close, local_timing, jog_mode, child_lock, rocker_switch|
