@@ -27,6 +27,8 @@ class Session:
         self.reader, self.writer = await asyncio.wait_for(self.coro, 5)
 
     async def close(self):
+        if not hasattr(self, "writer"):
+            return
         self.writer.close()
         await self.writer.wait_closed()
 
