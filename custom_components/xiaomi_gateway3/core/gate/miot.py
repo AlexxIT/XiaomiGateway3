@@ -100,8 +100,8 @@ class MIoTGateway(XGateway):
                 fut.set_result(r)
 
         device.add_listener(try_set_result)
-        await self.mqtt.publish("miio/command", payload)
         try:
+            await self.mqtt.publish("miio/command", payload)
             async with asyncio.timeout(delay):
                 await fut
         except TimeoutError:
