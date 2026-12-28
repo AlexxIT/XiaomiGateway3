@@ -3026,10 +3026,12 @@ DEVICES += [{
     3083: ["Xiaomi", "Electrical Outlet", "ZNCZ01ZM", "zimi.plug.zncz01"],
     "spec": [
         BaseConv("outlet", "switch", mi="2.p.1"),
+        MathConv("working_time", "sensor", mi="2.p.2", min=0, max=30, entity={"units": UNIT_MINUTES}),
         MathConv("power", "sensor", mi="3.p.1", multiply=0.01),
         BaseConv("led", "switch", mi="4.p.1"),  # config
         BaseConv("power_protect", "switch", mi="7.p.1", entity=ENTITY_CONFIG),
         MathConv("power_value", "number", mi="7.p.2", multiply=0.01, min=0, max=163840000, entity=ENTITY_CONFIG),
+        BaseConv("full_power_off", "switch", mi="8.p.1", entity=ENTITY_CONFIG),
     ],
 }, {
     # MIOT https://home.miot-spec.com/spec?type=urn:miot-spec-v2:device:outlet:0000A002:shuse-v7icm:1:0000C816
@@ -3252,10 +3254,16 @@ DEVICES += [{
         BaseConv("switch", "switch", mi="2.p.1"),  # bool
         BaseConv("mode", "switch", mi="2.p.2"),  # int8
         MathConv("chip_temperature", "sensor", mi="2.p.3", round=2),  # float, diagnostic
+        MathConv("working_time", "sensor", mi="2.p.4", min=0, max=1440, entity={"units": UNIT_MINUTES}),
         MathConv("energy", "sensor", mi="3.p.1", round=2),
         MathConv("power", "sensor", mi="3.p.2", round=2),  # float
         MathConv("voltage", "sensor", mi="3.p.3", multiply=0.001, round=2),  # float
         MathConv("current", "sensor", mi="3.p.4", multiply=0.001, round=2),  # float
+        MathConv("countdown_time", "number", mi="4.p.1", min=1, max=86400, entity={"category": "config", "enabled": False, "units": UNIT_SECONDS}),
+        MathConv("countdown_remaining", "sensor", mi="4.p.2", min=0, max=86400, entity={"category": "diagnostic", "enabled": False, "units": UNIT_SECONDS}),
+        BaseConv("countdown_enabled", "switch", mi="4.p.3", entity=ENTITY_CONFIG),
+        BaseConv("led", "switch", mi="6.p.1", entity=ENTITY_CONFIG),
+        BaseConv("buzzer", "switch", mi="6.p.2", entity=ENTITY_CONFIG),
     ]
 }, {
     3129: ["Xiaomi", "Curtain Motor", "MJSGCLBL01LM", "lumi.curtain.hmcn02"],
