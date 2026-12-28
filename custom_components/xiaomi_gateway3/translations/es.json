@@ -1,0 +1,126 @@
+{
+  "config": {
+    "error": {
+      "no_servers": "Selecciona al menos un servidor",
+      "cant_login": "No se puede iniciar sesión; comprueba el nombre de usuario y la contraseña",
+      "cant_connect": "No se puede conectar con la puerta de enlace",
+      "no_key": "Firmware de puerta de enlace sin clave no compatible",
+      "wrong_model": "Modelo de puerta de enlace no compatible",
+      "wrong_token": "Token de Mi Home incorrecto",
+      "wrong_telnet": "Comando para abrir Telnet incorrecto",
+      "verify": "Haz clic para verificar la URL"
+    },
+    "step": {
+      "user": {
+        "title": "Seleccionar acción",
+        "data": {
+          "action": "Acción"
+        }
+      },
+      "cloud": {
+        "title": "Añadir cuenta de Mi Cloud",
+        "description": "Selecciona solo los servidores en los que tengas dispositivos",
+        "data": {
+          "username": "Correo electrónico / ID de cuenta Mi",
+          "password": "Contraseña",
+          "servers": "Servidores"
+        }
+      },
+      "cloud_captcha": {
+        "title": "Verificar cuenta",
+        "description": "Introduce el código de la imagen: ![]({image})",
+        "data": {
+          "code": "Código"
+        }
+      },
+      "cloud_verify": {
+        "title": "Verificar cuenta",
+        "description": "Introduce el código recibido en: {address}",
+        "data": {
+          "code": "Código"
+        }
+      },
+      "token": {
+        "description": "Puedes obtener automáticamente el token de Mi Home con la [integración en la nube]({link}).",
+        "data": {
+          "host": "Host",
+          "token": "Token",
+          "key": "Clave"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "cloud": {
+        "title": "Información de dispositivos de MiCloud",
+        "data": {
+          "did": "Dispositivo"
+        },
+        "description": "{device_info}"
+      },
+      "user": {
+        "title": "Configuración de la puerta de enlace",
+        "data": {
+          "host": "Host",
+          "token": "Token",
+          "key": "Clave",
+          "telnet_cmd": "Comando para abrir Telnet",
+          "ble": "Admitir dispositivos Bluetooth",
+          "stats": "Añadir sensores de estadísticas",
+          "debug": "Registros de depuración"
+        }
+      }
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "action": "Acción"
+    }
+  },
+  "entity": {
+    "select": {
+      "command": {
+        "state": {
+          "info": "Información del dispositivo",
+          "update": "Actualización del dispositivo",
+          "pair": "Emparejamiento Zigbee",
+          "force_pair": "Emparejamiento Zigbee forzado",
+          "bind": "Vinculación Zigbee",
+          "ota": "OTA de Zigbee",
+          "reconfig": "Reconfiguración Zigbee",
+          "parent_scan": "Búsqueda de nodo padre Zigbee",
+          "firmware_lock": "Bloqueo del firmware de la puerta de enlace",
+          "reboot": "Reinicio de la puerta de enlace",
+          "run_ftp": "Inicio de FTP en la puerta de enlace",
+          "flash_ezsp": "Flashear firmware EZSP de Zigbee",
+          "openmiio_restart": "Reinicio de OpenmiIO",
+          "disable": "Desactivación de la puerta de enlace",
+          "enable": "Activación de la puerta de enlace",
+          "rejoin": "Reincorporación a Zigbee",
+          "remove": "Eliminar dispositivo Zigbee"
+        }
+      },
+      "data": {
+        "state": {
+          "enabled": "Activado",
+          "disabled": "Desactivado",
+          "unknown": "Desconocido",
+          "ok": "OK",
+          "error": "ERROR",
+          "permit_join": "Listo para el emparejamiento",
+          "stop_join": "Emparejamiento detenido",
+          "cancel": "Cancelar",
+          "key_secure": "Enviar clave de red (segura)",
+          "key_legacy": "Enviar clave de red (modo antiguo)",
+          "no_firmware": "Sin firmware",
+          "bind": "Vincular",
+          "unbind": "Desvincular",
+          "no_devices": "No hay dispositivos",
+          "original": "Original",
+          "custom": "Personalizado"
+        }
+      }
+    }
+  }
+}
