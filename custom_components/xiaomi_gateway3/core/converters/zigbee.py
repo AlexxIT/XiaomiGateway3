@@ -363,8 +363,9 @@ class ZTuyaPlugModeConv(ZMapConv):
 class ZTuyaButtonConfig(ZConverter):
     def config(self, device: "XDevice", payload: dict):
         # some stupid but necessary magic from zigbee2mqtt
+        cmd = []
         for attr_id in (0x00, 0x01, 0x04, 0x05, 0x07, 0xFFFE):
-            cmd = zcl_read(device.nwk, self.ep or 1, cluster_id=6, attr_id=attr_id)
+            cmd += zcl_read(device.nwk, self.ep or 1, cluster_id=6, attr_id=attr_id)
         cmd += zcl_read(device.nwk, self.ep or 1, cluster_id=0xE001, attr_id=0xD011)
         payload.setdefault("commands", []).extend(cmd)
 
