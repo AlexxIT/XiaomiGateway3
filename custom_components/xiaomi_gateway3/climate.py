@@ -76,7 +76,9 @@ class XAqaraS2(XEntity, ClimateEntity):
     _mode = None
 
     def on_init(self):
-        self.listen_attrs |= {"power", "current_temp", "hvac_mode", "target_temp"}
+        self.listen_attrs |= {
+            "power", "current_temp", "hvac_mode", "target_temp", "fan_mode"
+        }
 
     def set_state(self, data: dict):
         if "power" in data:
