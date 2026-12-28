@@ -392,8 +392,7 @@ class XDevice:
                     conv.decode(self, payload, None)
             # process event arguments properties
             for item in value["arguments"]:
-                item.setdefault("siid", mi)
-                self.decode_miot(payload, item)
+                self.decode_miot(payload, {"siid": mi, **item})
 
     def decode_mibeacon(self, payload: dict, value: dict):
         for conv in self.converters:
