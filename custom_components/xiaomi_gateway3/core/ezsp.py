@@ -171,7 +171,7 @@ def read(sock: socket) -> bytes:
     while time.time() < t:
         try:
             b = sock.recv(1)
-            if b == 0:
+            if not b:
                 break
             raw += b
         except socket.timeout:
