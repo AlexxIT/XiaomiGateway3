@@ -148,11 +148,14 @@ class XGateway:
             self.debug(f"MQTT processing issue", exc_info=e)
         finally:
             try:
-                await self.mqtt.disconnect()
-                await self.mqtt.close()
-                self.on_mqtt_disconnect()
+                try:
+                    await self.mqtt.disconnect()
+                finally:
+                    await self.mqtt.close()
             except Exception as e:
-                self.debug(f"MQTT clossing issue", exc_info=e)
+                self.debug("MQTT closing issue", exc_info=e)
+            finally:
+                self.on_mqtt_disconnect()
 
     def on_mqtt_connect(self):
         self.debug("MQTT connected")
@@ -163,7 +166,8 @@ class XGateway:
     def on_mqtt_disconnect(self):
         self.debug("MQTT disconnected")
         self.available = False
-        self.timer_task.cancel()
+        if task := getattr(self, "timer_task", None):
+            task.cancel()
         self.update_devices(int(time.time()))
 
     def on_mqtt_message(self, msg: MQTTMessage):
