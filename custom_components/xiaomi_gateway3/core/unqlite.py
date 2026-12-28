@@ -126,7 +126,7 @@ class SQLite:
         elif page_type == b"\x05":
             return self._read_interior_table(page_num)
         else:
-            raise NotImplemented
+            raise NotImplementedError
 
     def _read_leaf_table(self, page_num: int):
         first_block = self.read_int(2)
