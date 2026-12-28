@@ -312,6 +312,7 @@ class AsyncMiIO(BasemiIO, BaseProtocol):
                 # check if we received response for our cmd
                 if data["id"] != msg_id:
                     _LOGGER.debug(f"{self.addr[0]} | wrong answer ID")
+                    self.delta_ts = None
                     continue
 
                 return data
