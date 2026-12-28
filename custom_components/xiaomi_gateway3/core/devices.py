@@ -6003,29 +6003,10 @@ DEVICES += [{
         BaseConv("light", "light", mi="2.p.1"),
         BrightnessConv("brightness", mi="2.p.2", max=100),
         ColorTempKelvin("color_temp", mi="2.p.3", mink=2700, maxk=6500),
-        MapConv(
-            "mode", "select", mi="2.p.7", entity={"enabled": False},
-            map={
-                0: "none", 4: "daylight", 5: "moonlight", 7: "cozy",
-                8: "TV", 9: "reading", 10: "computer", 11: "meeting",
-                12: "entertainment", 13: "wake_up", 14: "dusk", 15: "sleep",
-                16: "scene_1", 17: "scene_2", 18: "scene_3", 19: "scene_4",
-                20: "eye_protection", 21: "breathing", 22: "beat", 23: "rhythm",
-            },
-        ),
-        MapConv(
-            "power_on_state", "select", mi="2.p.9",
-            map={0: "previous", 1: "on", 2: "off"},
-            entity={"category": "config", "enabled": True},
-        ),
-        BaseConv(
-            "flex_switch", "switch", mi="2.p.12",
-            entity={"category": "config", "enabled": True},
-        ),
-        BaseConv(
-            "night_light", "switch", mi="2.p.13",
-            entity={"category": "config", "enabled": False},
-        ),
+        MapConv("mode", "select", mi="2.p.7", map={0: "None", 4: "Day", 5: "Night", 7: "Warmth", 8: "Tv", 9: "Reading", 10: "Computer", 11: "Hospitality", 12: "Entertainment", 13: "Wakeup", 14: "Dusk", 15: "Sleep", 16: "Scene 1", 17: "Scene 2", 18: "Scene 3", 19: "Scene 4", 20: "Eye Protection", 21: "Breath", 22: "Beat", 23: "Rhythm"}, entity=ENTITY_CONFIG),
+        MapConv("power_on_state", "select", mi="2.p.9", map={0: "Default", 1: "On", 2: "Off"}, entity=ENTITY_CONFIG),
+        BaseConv("flex_switch", "switch", mi="2.p.12", entity=ENTITY_CONFIG),
+        BaseConv("night_light", "switch", mi="2.p.13", entity=ENTITY_CONFIG),
     ],
 }, {
     "default": "mesh",  # default Mesh device
