@@ -72,4 +72,5 @@ class ShellBase:
         timeout = aiohttp.ClientTimeout(total=60)
         async with aiohttp.ClientSession(timeout=timeout) as session:
             async with session.get(url_or_path) as resp:
+                resp.raise_for_status()
                 return await resp.read()
