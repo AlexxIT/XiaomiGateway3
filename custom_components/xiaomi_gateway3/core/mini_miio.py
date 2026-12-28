@@ -217,7 +217,8 @@ class AsyncSocket(DatagramProtocol):
 
     def datagram_received(self, data: bytes, addr):
         # _LOGGER.debug(f"datagram_received {data}")
-        self.response.set_result(data)
+        if not self.response.done():
+            self.response.set_result(data)
 
     def settimeout(self, value: int):
         self.timeout = value
