@@ -213,7 +213,7 @@ Total devices: 126
 |Xiaomi|Mosquito Repellent|WX08ZM, zimi.mosq.v1|*|
 |Xiaomi|Motion Sensor 2|RTCGQ02LM, lumi.motion.bmgl01|motion, light, battery, idle_time|
 |Xiaomi|Night Light 2|MJYD02YL-A, yeelink.light.nl1|motion, light, battery, idle_time|
-|Xiaomi|Occupancy Sensor|XMOSB01XS, xiaomi.sensor_occupy.03|occupancy, illuminance, battery, has_someone_duration, no_one_duration|
+|Xiaomi|Occupancy Sensor|XMOSB01XS, xiaomi.sensor_occupy.03|occupancy, illuminance, battery, has_someone_duration, no_one_duration, action, last_stillness_duration|
 |Xiaomi|Pet Drinking Fountain|xiaomi.pet_waterer.002|out_water_mode, out_water_param, device_fault, day_out_water_times, water_shortage_status, filter_life_level, battery_level|
 |Xiaomi|Qingping Door Sensor|CGH1, cgllc.magnet.hodor|*|
 |Xiaomi|Qingping Motion Sensor|CGPR1, cgllc.motion.cgpr1|motion, illuminance, battery, idle_time, light|
