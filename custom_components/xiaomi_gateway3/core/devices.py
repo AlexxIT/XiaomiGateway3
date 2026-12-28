@@ -3432,11 +3432,11 @@ DEVICES += [{
     13156: ["AInice", "AInice Dual Presence Sensor", "ainice.sensor_occupy.rd"],
     "spec": [
         BoolConv("radar_group_occupancy", "binary_sensor", mi="3.p.2"),
-        BoolConv("radar_occupancy", "binary_sensor", mi="3.p.4"),
+        BoolConv("occupancy", "binary_sensor", mi="3.p.4"),
         BoolConv("radar_enter_edge", "binary_sensor", mi="3.p.6"),
-        MathConv("radar_occupancy_duration", "sensor", mi="3.p.11"),
-        MathConv("radar_absence_duration", "sensor", mi="3.p.12"),
-        BoolConv("radar_switch", "switch", mi="3.p.15"),
+        MathConv("has_someone_duration", "sensor", mi="3.p.11"),
+        MathConv("no_one_duration", "sensor", mi="3.p.12"),
+        BoolConv("radar", "switch", mi="3.p.15"),
         BoolConv("bluetooth_group_online_status", "binary_sensor", mi="4.p.2"),
         BoolConv("bluetooth_group_enter_area", "binary_sensor", mi="4.p.5"),
         MathConv("illuminance", "sensor", mi="5.p.2"),
@@ -3918,7 +3918,7 @@ DEVICES += [{
         MathConv("light_on_gradient_time", "number", mi="2.p.11", min=0, max=10, entity={"category": "config", "enabled": False, "units": UNIT_SECONDS}),
         BoolConv("occupancy", "binary_sensor", mi="5.p.1"),
         MathConv("no_one_determine_time", "number", mi="5.p.2", min=0, max=10000, entity={"category": "config", "units": UNIT_SECONDS}),
-        MathConv("has_one_duration", "sensor", mi="5.p.3", min=0, max=30, entity={"category": "diagnostic", "enabled": False, "units": UNIT_MINUTES}),
+        MathConv("has_someone_duration", "sensor", mi="5.p.3", min=0, max=30, entity={"category": "diagnostic", "enabled": False, "units": UNIT_MINUTES}),
         MathConv("no_one_duration", "sensor", mi="5.p.4", min=0, max=30, entity={"category": "diagnostic", "enabled": False, "units": UNIT_MINUTES}),
         MathConv("illuminance", "sensor", mi="5.p.5", min=0, max=1000),
         BaseConv("link_human_sensor", "switch", mi="4.p.2"),
@@ -4917,7 +4917,7 @@ DEVICES += [{
         MathConv("delay", "number", mi="3.p.1", min=0, max=21600, step=1, entity={"units": UNIT_SECONDS}),
         BaseConv("notify_switch", "switch", mi="3.p.2"),
         MathConv("notify_time", "number", mi="3.p.3", min=1, max=120, step=1, entity={"units": UNIT_MINUTES}),
-        BaseConv("night_light_enable", "switch", mi="3.p.4"),
+        BaseConv("night_light", "switch", mi="3.p.4"),
     ],
 }, {
     17933: ["PTX", "PTX Wall Switch", "090615.switch.akpro3"],
@@ -5146,7 +5146,7 @@ DEVICES += [{
         CurtainPosConv("position", mi="2.p.2"),
         BaseConv("target_position", mi="2.p.3"),
         BaseConv("battery", "sensor", mi="3.p.1", entity=ENTITY_LAZY),
-        MapConv("battery_status", "sensor", mi="3.p.3", map={0: "Idle", 1: "Adapter", 2: "Solar", 3: "Protected", 4: "Adapter-float"}, entity=ENTITY_DIAGNOSTIC),
+        MapConv("charging_status", "sensor", mi="3.p.3", map={0: "Idle", 1: "Adapter", 2: "Solar", 3: "Protected", 4: "Adapter-float"}, entity=ENTITY_DIAGNOSTIC),
         MapConv("anti_pinch_sensitivity", "select", mi="4.p.2", map={0: "Very Low", 1: "Low", 2: "Medium", 3: "High"}, entity=ENTITY_CONFIG),
     ],
 }, {
@@ -5464,8 +5464,8 @@ DEVICES += [{
 
         # Air Conditioner Service (iid=18)
         MapConv("ac_mode", "select", mi="18.2", map={0: "Cool", 1: "Heat", 2: "Fan", 3: "Dry"}),
-        MathConv("target_temp", "number", mi="18.4", min=16, max=32),
-        MapConv("fan_speed", "select", mi="18.12", map={0: "Auto", 1: "Low", 2: "Medium", 3: "High"}),
+        MathConv("ac_target_temp", "number", mi="18.4", min=16, max=32),
+        MapConv("ac_fan_speed", "select", mi="18.12", map={0: "Auto", 1: "Low", 2: "Medium", 3: "High"}),
 
         # Display Settings (iid=23)
         MathConv("screen_brightness", "number", mi="23.1", min=1, max=100),
@@ -5666,7 +5666,7 @@ DEVICES += [{
         BaseConv("jdq_status_2", "switch", mi="13.p.11"),
         BaseConv("jdq_status_3", "switch", mi="14.p.11"),
         BaseConv("jdq_status_4", "switch", mi="15.p.11"),
-        MapConv("power_on_status", "select", mi="2.p.5", map={0: "off", 1: "on", 2: "Default"}, entity=ENTITY_CONFIG),
+        MapConv("power_on_state", "select", mi="2.p.5", map={0: "off", 1: "on", 2: "Default"}, entity=ENTITY_CONFIG),
         MapConv("key_mode", "select", mi="16.p.1", map={0: "Standard Mode", 1: "High Speed Mode"}, entity=ENTITY_CONFIG),
         BaseConv("action", "sensor"),
         MapConv("action", mi="6.e.1.p.1", map={1: BUTTON_1_SINGLE, 2: BUTTON_2_SINGLE, 3: BUTTON_3_SINGLE, 4: BUTTON_4_SINGLE}),
@@ -5798,7 +5798,7 @@ DEVICES += [{
         BaseConv("channel_4", "switch", mi="5.p.1"),
         MapConv("action", "sensor", mi="6.e.1.p.1", map={1: "button_1", 2: "button_2", 3: "button_3", 4: "button_4"}),
         BoolConv("radar_status", "binary_sensor", mi="13.p.16"),
-        BoolConv("radar_enabled", "switch", mi="13.p.12"),
+        BoolConv("radar", "switch", mi="13.p.12"),
         MathConv("radar_sensitivity", "number", mi="13.p.14", min=1, max=16, entity=ENTITY_CONFIG),
         MathConv("radar_delay", "number", mi="13.p.13", min=2, max=240, step=1, entity=ENTITY_CONFIG),
         BaseConv("all_relay_status", "sensor", mi="13.p.15", entity=ENTITY_DIAGNOSTIC),
@@ -5858,7 +5858,7 @@ DEVICES += [{
         CurtainPosConv("position", mi="2.p.2"),
         MathConv("current_position", "sensor", mi="2.p.2", min=0, max=100),
         MapConv("status", "sensor", mi="2.p.4", map={1: "Opening", 2: "Closing", 6: "Stop"}),
-        MapConv("curtain_style", "select", mi="4.p.11", map={0: "Not Set", 1: "Open Both", 2: "Open Left", 3: "Open Right"}, entity=ENTITY_CONFIG),
+        MapConv("opening_direction", "select", mi="4.p.11", map={0: "Not Set", 1: "Open Both", 2: "Open Left", 3: "Open Right"}, entity=ENTITY_CONFIG),
         MapConv("curtain_type", "select", mi="4.p.12", map={0: "Not Set", 1: "Curt", 2: "RomanPole", 3: "RollUp", 4: "Canopy", 5: "RomanCurt", 6: "Honeycomb", 7: "FoldCurt", 8: "DayNight", 9: "Blinds", 10: "SoftGauze", 11: "ShangriLa"}, entity=ENTITY_CONFIG),
         MapConv("curtain_reverse", "select", mi="4.p.1", map={1: "Reverse"}, entity=ENTITY_CONFIG),
         MathConv("relative_open", "number", mi="4.p.9", min=5, max=50, step=5, entity=ENTITY_CONFIG),
@@ -5994,7 +5994,7 @@ DEVICES += [{
         MapConv("mode", "select", mi="2.p.7", map={0: "None", 4: "Day", 5: "Night", 7: "Warmth", 8: "Tv", 9: "Reading", 10: "Computer", 11: "Hospitality", 12: "Entertainment", 13: "Wakeup", 14: "Dusk", 15: "Sleep", 16: "Scene 1", 17: "Scene 2", 18: "Scene 3", 19: "Scene 4", 20: "Eye Protection", 21: "Breath", 22: "Beat", 23: "Rhythm"}),
         MapConv("power_on_state", "select", mi="2.p.9", map={0: "Default", 1: "On", 2: "Off"}),
         BoolConv("flex_switch", "switch", mi="2.p.12"),
-        BoolConv("night_light_switch", "switch", mi="2.p.13"),
+        BoolConv("night_light", "switch", mi="2.p.13"),
     ],
 }, {
     # https://home.miot-spec.com/spec/jygzm.light.wy0a01
