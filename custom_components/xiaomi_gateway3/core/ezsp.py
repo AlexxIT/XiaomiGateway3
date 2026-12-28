@@ -70,8 +70,9 @@ async def update_zigbee_firmware(hass: HomeAssistant, host: str, custom: bool):
         await async_process_requirements(hass, DOMAIN, ["xmodem==0.4.6"])
 
         client = async_create_clientsession(hass)
-        r = await client.get(FIRMWARES[tar_fw])
-        content = await r.read()
+        async with client.get(FIRMWARES[tar_fw]) as r:
+            r.raise_for_status()
+            content = await r.read()
 
         ok = await hass.async_add_executor_job(flash_firmware, host, content)
         if not ok:
