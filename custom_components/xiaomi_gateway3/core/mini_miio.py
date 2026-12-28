@@ -293,6 +293,8 @@ class AsyncMiIO(BasemiIO, BaseProtocol):
                     offline = True
                     continue
 
+                offline = False
+
                 # pack each time for new message id
                 msg_id = random.randint(100000000, 999999999)
                 raw_send = self._pack_raw(msg_id, method, params)
