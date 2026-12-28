@@ -42,7 +42,7 @@ class GiotTimePatternConv(BaseConv):
     pattern = "^[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]$"
 
     def decode(self, device: "XDevice", payload: dict, value: int):
-        value = str(value)
+        value = f"{value:08d}"
         if len(value) != 8:
             return
         payload[self.attr] = f"{value[:2]}:{value[2:4]}-{value[4:6]}:{value[6:]}"
