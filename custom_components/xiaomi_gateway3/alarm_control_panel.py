@@ -28,9 +28,8 @@ if (MAJOR_VERSION, MINOR_VERSION) >= (2024, 11):
             if "alarm_trigger" in data:
                 self.trigger = data["alarm_trigger"]
 
-            self._attr_alarm_state = AlarmControlPanelState(
-                "triggered" if self.trigger else self.mode
-            )
+            state = "triggered" if self.trigger else self.mode
+            self._attr_alarm_state = AlarmControlPanelState(state) if state else None
 
         def get_state(self) -> dict:
             return {self.attr: self._attr_alarm_state}
