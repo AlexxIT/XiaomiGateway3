@@ -332,5 +332,5 @@ def remove_device(hass: HomeAssistant, device: XDevice):
     if device_entry := registry.async_get_device({(DOMAIN, device.uid)}):
         registry.async_remove_device(device_entry.id)
 
-    for gw in device.gateways:
+    for gw in device.gateways[:]:
         gw.remove_device(device)
