@@ -79,6 +79,8 @@ async def async_get_triggers(
     if device_id not in DEVICE_ACTIONS:
         registry = device_registry.async_get(hass)
         device_entry: DeviceEntry = registry.async_get(device_id)
+        if not device_entry or not device_entry.model:
+            return []
         DEVICE_ACTIONS[device_id] = get_actions(device_entry.model)
 
     if not DEVICE_ACTIONS[device_id]:
