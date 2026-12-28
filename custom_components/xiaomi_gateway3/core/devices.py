@@ -2452,6 +2452,9 @@ DEVICES += [{
     "spec": [
         BoolConv("water_leak_bottom", "binary_sensor", mi="2.p.1006", entity={"class": "moisture"}),
         BoolConv("water_leak_top", "binary_sensor", mi="2.p.1123", entity={"class": "moisture"}),
+        # Alarm and clear events identify only the affected probe.
+        MapConv("water_leak_bottom", mi="2.e.1104.p.4", map={0: True, 1: False}),
+        MapConv("water_leak_top", mi="2.e.1104.p.4", map={2: True, 3: False}),
         MapConv("status", "sensor", mi="2.p.1004", map={0: "In Monitoring", 1: "Idle", 2: "Busy", 3: "Delay"}),
         BaseConv("battery", "sensor", mi="3.p.1003"),
 
@@ -2462,9 +2465,11 @@ DEVICES += [{
 
         BLEMapConv("water_leak_bottom", mi=18438, map={"00": False, "01": True}),
         BLEMapConv("water_leak_top", mi=18555, map={"00": False, "01": True}),
-        # BLEMapConv("water_leak", "binary_sensor", mi=19048, map={"00": True, "01": False, "02": True, "03": False}),
+        BLEMapConv("water_leak_bottom", mi=19048, map={"00": True, "01": False}),
+        BLEMapConv("water_leak_top", mi=19048, map={"02": True, "03": False}),
         BLEMapConv("event_type", mi=19048, map={"00": "Water Immersion Alarm", "01": "Flood Relief", "02": "Water Alarm", "03": "Water Removal"}),
         BLEByteConv("battery", mi=1003),
+        BLEByteConv("battery", mi=19459),  # https://github.com/AlexxIT/XiaomiGateway3/issues/1811
     ],
 }, {
     # rhj.sensor_occupy.l730a

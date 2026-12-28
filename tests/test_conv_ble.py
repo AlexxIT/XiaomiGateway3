@@ -540,3 +540,30 @@ def test_18628():
     p = device.decode({"eid": 22022, "edata": "29fbb46a"})
     assert p.pop("timestamp")
     assert p == {"action": "doorbell"}
+
+
+def test_25461_leak_events():
+    device = XDevice(25461)
+    for code, event, probe, wet in (
+        (0, "Water Immersion Alarm", "water_leak_bottom", True),
+        (1, "Flood Relief", "water_leak_bottom", False),
+        (2, "Water Alarm", "water_leak_top", True),
+        (3, "Water Removal", "water_leak_top", False),
+    ):
+        expected = {"event_type": event, probe: wet}
+        report = {"siid": 2, "eiid": 1104, "arguments": [{"piid": 4, "value": code}]}
+        assert device.decode(report) == expected
+        assert device.decode({"eid": 19048, "edata": f"{code:02x}"}) == expected
+
+    assert device.decode({"eid": 19048, "edata": "ff"}) == {}
+    assert device.decode({"siid": 2, "eiid": 1104, "arguments": []}) == {}
+
+
+def test_25461_properties():
+    device = XDevice(25461)
+    assert device.decode({"siid": 2, "piid": 1006, "value": True}) == {
+        "water_leak_bottom": True
+    }
+    assert device.decode({"eid": 18555, "edata": "00"}) == {"water_leak_top": False}
+    for eid in (1003, 19459):
+        assert device.decode({"eid": eid, "edata": "4b"}) == {"battery": 75}
