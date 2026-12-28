@@ -130,7 +130,7 @@ def normalize(attr):
     return re.sub(r"[^a-z0-9]", "", attr.lower())
 
 
-INDEX_PATTERN = re.compile(r"_(?:[0-9]+|[a-z])$")
+INDEX_PATTERN = re.compile(r"_(?:[0-9]+|[a-z]|all)$")
 DISTINCT_WORDS = (
     {"on", "off"},
     {"min", "max"},

@@ -3157,7 +3157,7 @@ DEVICES += [{
         ConstConv("action", mi="5.e.1", value=BUTTON_1_SINGLE),
         ConstConv("action", mi="6.e.1", value=BUTTON_2_SINGLE),
         ConstConv("action", mi="7.e.1", value=BUTTON_3_SINGLE),
-        BaseConv("anti_flick", "switch", mi="9.p.1"),
+        BaseConv("anti_flicker", "switch", mi="9.p.1"),
     ],
 }, {
     8255: ["ZNSN", "Mesh Wall Switch ML3", "znsn.switch.zm3d"],
