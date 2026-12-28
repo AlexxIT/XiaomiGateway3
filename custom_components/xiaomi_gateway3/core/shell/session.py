@@ -14,7 +14,11 @@ class Session:
 
     async def __aenter__(self):
         await self.connect()
-        return await self.login()
+        try:
+            return await self.login()
+        except BaseException:
+            await self.close()
+            raise
 
     async def __aexit__(self, exc_type, exc, tb):
         await self.close()
