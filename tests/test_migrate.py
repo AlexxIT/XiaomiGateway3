@@ -1,5 +1,28 @@
 from custom_components.xiaomi_gateway3.core.const import DOMAIN
+from custom_components.xiaomi_gateway3.core.device import XDevice
 from custom_components.xiaomi_gateway3.hass.hass_utils import migrate_attr, migrate_uid
+from custom_components.xiaomi_gateway3.hass.hass_utils import migrate_devices_store
+
+
+def test_migrate_devices_store(monkeypatch):
+    monkeypatch.setattr(XDevice, "restore", {
+        "0x00158d0000000001": {"decode_ts": 100},
+        "0x00158d0000000002": {"decode_ts": 200},
+        "lumi.158d0000000002": {"last_report_ts": 300},
+        "lumi.158d0000000003": {"last_decode_ts": 400},
+    })
+
+    expected = {
+        "lumi.158d0000000001": {"last_report_ts": 100},
+        "lumi.158d0000000002": {"last_report_ts": 300},
+        "lumi.158d0000000003": {"last_report_ts": 400},
+    }
+
+    migrate_devices_store()
+    assert XDevice.restore == expected
+
+    migrate_devices_store()
+    assert XDevice.restore == expected
 
 
 def test_migrate_uid():
