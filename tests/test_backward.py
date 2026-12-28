@@ -1,10 +1,14 @@
+from types import SimpleNamespace
+
 from homeassistant.const import REQUIRED_PYTHON_VER
+from homeassistant.helpers.entity import DeviceInfo
 
 from custom_components.xiaomi_gateway3 import *
 from custom_components.xiaomi_gateway3.alarm_control_panel import *
 from custom_components.xiaomi_gateway3.binary_sensor import *
 from custom_components.xiaomi_gateway3.climate import *
 from custom_components.xiaomi_gateway3.config_flow import *
+from custom_components.xiaomi_gateway3.core.device import XDevice
 from custom_components.xiaomi_gateway3.cover import *
 from custom_components.xiaomi_gateway3.device_trigger import *
 from custom_components.xiaomi_gateway3.diagnostics import *
@@ -34,3 +38,52 @@ def test_backward():
     assert XSensor
     assert XSwitch
     assert XText
+
+
+def test_via_device(monkeypatch):
+    gateway = XDevice(
+        "lumi.gateway.mgl03", type=GATEWAY, mac="00:11:22:33:44:55"
+    )
+    device = XDevice(
+        "lumi.sensor_ht", type=ZIGBEE, ieee="00:11:22:33:44:55:66:77"
+    )
+    device.gateways.append(SimpleNamespace(device=gateway))
+    conv = BaseConv("temperature", "sensor")
+    monkeypatch.setattr(XEntity, "VIA", {})
+    annotations = DeviceInfo.__annotations__
+
+    # Old HA
+    monkeypatch.setitem(annotations, "via_device", tuple)
+    monkeypatch.delitem(annotations, "via_device_id", raising=False)
+    info = XEntity(device, conv).device_info
+    assert info["via_device"] == (DOMAIN, gateway.uid)
+    assert "via_device_id" not in info
+
+    XEntity.VIA[gateway.uid] = "gateway_id"
+    info = XEntity(device, conv).device_info
+    assert info["via_device"] == (DOMAIN, gateway.uid)
+    assert "via_device_id" not in info
+
+    # HA with both fields
+    monkeypatch.setitem(annotations, "via_device", tuple)
+    monkeypatch.setitem(annotations, "via_device_id", str)
+    info = XEntity(device, conv).device_info
+    assert info["via_device_id"] == "gateway_id"
+    assert "via_device" not in info
+
+    XEntity.VIA.clear()
+    info = XEntity(device, conv).device_info
+    assert info["via_device"] == (DOMAIN, gateway.uid)
+    assert "via_device_id" not in info
+
+    # New HA
+    monkeypatch.delitem(annotations, "via_device", raising=False)
+    monkeypatch.setitem(annotations, "via_device_id", str)
+    info = XEntity(device, conv).device_info
+    assert "via_device" not in info
+    assert "via_device_id" not in info
+
+    XEntity.VIA[gateway.uid] = "gateway_id"
+    info = XEntity(device, conv).device_info
+    assert info["via_device_id"] == "gateway_id"
+    assert "via_device" not in info
