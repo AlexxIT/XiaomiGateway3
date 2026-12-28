@@ -42,7 +42,7 @@ def handle_add_entities(
         # remove device entities connection to this gateway
         if CONFIG_ENTRIES.get(device.did) == gw:
             # remove lazy entities listener if device has them
-            if remove_listener := lazy_listeners.get(device.did):
+            if remove_listener := lazy_listeners.pop(device.did, None):
                 remove_listener()
 
             CONFIG_ENTRIES.pop(device.did)
