@@ -210,7 +210,10 @@ ENTITY_DESCRIPTIONS: dict[str, dict] = {
     # DIAGNOSTIC controls
     "command": {"category": DIAGNOSTIC, "icon": "mdi:apple-keyboard-command"},
     "data": {"category": DIAGNOSTIC, "icon": "mdi:information-box"},
-    "button.identify": {"class": ButtonDeviceClass.IDENTIFY, "category": DIAGNOSTIC},
+    "button.identify": {
+        "class": getattr(ButtonDeviceClass, "IDENTIFY", None),
+        "category": DIAGNOSTIC,
+    },
     ##
     # CONFIG and DIAGNOSTIC sensors
     "sensor.chip_temperature": {

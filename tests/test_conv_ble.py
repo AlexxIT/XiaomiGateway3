@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from custom_components.xiaomi_gateway3 import XDevice
 
 
@@ -99,7 +101,7 @@ def test_1694():
         "message": "Unlock inside the door",
         "method": "manual",
         "method_id": 10,
-        "timestamp": "2022-07-12T20:26:16",
+        "timestamp": datetime.fromtimestamp(1657646776).isoformat(),
     }
 
     p = device.decode({"eid": 7, "edata": "00c5aecd62"})
@@ -108,7 +110,7 @@ def test_1694():
         "action_id": 0,
         "contact": True,
         "message": "Door is open",
-        "timestamp": "2022-07-12T20:26:29",
+        "timestamp": datetime.fromtimestamp(1657646789).isoformat(),
     }
 
     p = device.decode({"eid": 7, "edata": "01cbaecd62"})
@@ -117,7 +119,7 @@ def test_1694():
         "action_id": 1,
         "contact": False,
         "message": "Door is closed",
-        "timestamp": "2022-07-12T20:26:35",
+        "timestamp": datetime.fromtimestamp(1657646795).isoformat(),
     }
 
     p = device.decode({"eid": 11, "edata": "2002000180c4aecd62"})
@@ -129,7 +131,7 @@ def test_1694():
         "message": "Unlock outside the door",
         "method": "biological",
         "method_id": 2,
-        "timestamp": "2022-07-12T20:26:28",
+        "timestamp": datetime.fromtimestamp(1657646788).isoformat(),
     }
 
     p = device.decode({"eid": 6, "edata": "ffffffff00"})
@@ -424,7 +426,7 @@ def test_8154():
         "message": "Unlock outside the door",
         "method": "biological",
         "method_id": 2,
-        "timestamp": "2024-04-27T07:13:43",
+        "timestamp": datetime.fromtimestamp(1714191223).isoformat(),
     }
     p = device.decode({"eid": 7, "edata": "017F7B2C66"})
     assert p == {
@@ -432,7 +434,7 @@ def test_8154():
         "action_id": 1,
         "contact": False,
         "message": "Door is closed",
-        "timestamp": "2024-04-27T07:13:51",
+        "timestamp": datetime.fromtimestamp(1714191231).isoformat(),
     }
     p = device.decode({"eid": 4111, "edata": "01"})
     assert p == {"door": False}
