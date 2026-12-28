@@ -90,15 +90,15 @@ class XAqaraS2(XEntity, ClimateEntity):
         if "hvac_mode" in data:
             self._attr_hvac_mode = data["hvac_mode"]
             self._mode = data["hvac_mode"]
-            # better support HomeKit
-            # https://github.com/AlexxIT/XiaomiGateway3/issues/707#issuecomment-1099109552
-            self._attr_hvac_action = ACTIONS.get(self._attr_hvac_mode)
         if "target_temp" in data:
             # fix scenes with turned off climate
             # https://github.com/AlexxIT/XiaomiGateway3/issues/101#issuecomment-757781988
             setattr(self, TARGET_TEMPERATURE_ATTR, data["target_temp"])
 
         self._attr_hvac_mode = self._mode if self._enabled else HVACMode.OFF
+        # better support HomeKit
+        # https://github.com/AlexxIT/XiaomiGateway3/issues/707#issuecomment-1099109552
+        self._attr_hvac_action = ACTIONS.get(self._attr_hvac_mode)
 
     async def async_set_temperature(self, temperature: int, **kwargs) -> None:
         if temperature:
