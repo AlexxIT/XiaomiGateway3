@@ -183,7 +183,7 @@ class ZColorHSConv(ZConverter):
     attr_id2 = Color.AttributeDefs.current_saturation.id
 
     def decode(self, device: "XDevice", payload: dict, data: dict):
-        if self.attr_id1 in data and self.attr_id2 in data:
+        if data.get(self.attr_id1) is not None and data.get(self.attr_id2) is not None:
             hue = conv(data[self.attr_id1], 0, 254, 0, 360)
             sat = conv(data[self.attr_id2], 0, 254, 0, 100)
             payload[self.attr] = (hue, sat)
