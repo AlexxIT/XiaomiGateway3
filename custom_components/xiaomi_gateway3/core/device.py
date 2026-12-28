@@ -178,8 +178,8 @@ class XDevice:
             s += f": {self.model}"
         return s
 
-    @cached_property
-    def firmware(self) -> str | None:
+    @property
+    def firmware(self) -> str | int | None:
         return self.extra.get("fw_ver") or self.extra.get("cloud_fw")
 
     def as_dict(self, ts: float = None) -> dict[str, int | str | bool]:
