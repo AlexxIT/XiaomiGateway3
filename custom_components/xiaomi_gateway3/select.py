@@ -213,7 +213,7 @@ class XDataSelect(XEntity, SelectEntity):
         elif data.get("pair") is False:
             self.append_option(OPT_STOP_JOIN)
         elif value := data.get("discovered_mac"):
-            self.append_option(f"Discovered: 0x{value:>016s}")
+            self.append_option(f"Discovered: 0x{value.zfill(16)}")
         elif value := data.get("pair_command"):
             secure = value["install_code"]
             self.append_option(OPT_KEY_SECURE if secure else OPT_KEY_LEGACY)
@@ -223,7 +223,7 @@ class XDataSelect(XEntity, SelectEntity):
             # "res_name":"8.0.2082","value":{"did":"lumi.1234567890"}"
             # "res_name":"8.0.2082","value":"lumi.1234567890"
             did = value["did"] if isinstance(value, dict) else value
-            self.append_option(f"Removed: 0x{did[5:]:>016s}")
+            self.append_option(f"Removed: 0x{did[5:].zfill(16)}")
         elif uid := data.get("left_uid"):
             did = "lumi." + uid.lstrip("0x")
             if device := self.gw.devices.get(did):
