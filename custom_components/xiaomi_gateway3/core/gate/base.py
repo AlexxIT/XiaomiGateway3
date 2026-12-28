@@ -85,12 +85,11 @@ class XGateway:
         listeners.append(handler)
 
     def dispatch_event(self, event: str, *args, **kwargs):
-        try:
-            if listeners := self.listeners.get(event):
-                for handler in listeners:
-                    handler(*args, **kwargs)
-        except Exception as e:
-            self.error(f"dispatch_event: {event} {args} {kwargs}", exc_info=e)
+        for handler in self.listeners.get(event, ()):
+            try:
+                handler(*args, **kwargs)
+            except Exception as e:
+                self.error(f"dispatch_event: {event} {args} {kwargs}", exc_info=e)
 
     def remove_all_event_listners(self):
         self.listeners.clear()
