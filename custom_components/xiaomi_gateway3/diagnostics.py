@@ -1,3 +1,4 @@
+from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceEntry
@@ -46,6 +47,6 @@ async def get_info(hass: HomeAssistant, config_entry: ConfigEntry) -> dict:
 
     return {
         "version": await hass.async_add_executor_job(source_hash),
-        "options": config_entry.options.copy(),
+        "options": async_redact_data(config_entry.options, {"token", "key"}),
         "errors": errors,
     }
