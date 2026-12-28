@@ -108,28 +108,34 @@ class MiCloud:
             return {"ok": False, "exception": e}
 
     async def login_captcha(self, code: str) -> AuthResult:
-        if "flag" in self.auth and "identity_session" in self.auth:
-            return await self._send_ticket(
-                self.auth["flag"], self.auth["identity_session"], code
-            )
+        try:
+            if "flag" in self.auth and "identity_session" in self.auth:
+                return await self._send_ticket(
+                    self.auth["flag"], self.auth["identity_session"], code
+                )
 
-        return await self.login(
-            self.auth["username"], self.auth["password"], captcha_code=code
-        )
+            return await self.login(
+                self.auth["username"], self.auth["password"], captcha_code=code
+            )
+        except Exception as e:
+            return {"ok": False, "exception": e}
 
     async def login_verify(self, ticket: str) -> AuthResult:
-        flag = self.auth["flag"]
-        key = "Phone" if flag == FLAG_PHONE else "Email"
+        try:
+            flag = self.auth["flag"]
+            key = "Phone" if flag == FLAG_PHONE else "Email"
 
-        r = await self.session.post(
-            f"https://account.xiaomi.com/identity/auth/verify{key}",
-            cookies={"identity_session": self.auth["identity_session"]},
-            params={"_flag": flag, "ticket": ticket, "trust": "false", "_json": "true"},
-        )
-        res1 = parse_auth_response(await r.read())
-        assert res1["code"] == 0, res1
+            r = await self.session.post(
+                f"https://account.xiaomi.com/identity/auth/verify{key}",
+                cookies={"identity_session": self.auth["identity_session"]},
+                params={"_flag": flag, "ticket": ticket, "trust": "false", "_json": "true"},
+            )
+            res1 = parse_auth_response(await r.read())
+            assert res1["code"] == 0, res1
 
-        return await self._get_credentials(res1)
+            return await self._get_credentials(res1)
+        except Exception as e:
+            return {"ok": False, "exception": e}
 
     async def _service_login(
         self, username: str, password: str, captcha_code: str = None
