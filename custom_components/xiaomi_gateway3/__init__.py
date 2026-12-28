@@ -108,9 +108,10 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # important to remove entities before stop gateway
     ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
-    gw: MultiGateway = hass.data[DOMAIN][entry.entry_id]
-    await gw.stop()
-    gw.remove_all_devices()
+    if ok:
+        gw: MultiGateway = hass.data[DOMAIN].pop(entry.entry_id)
+        await gw.stop()
+        gw.remove_all_devices()
 
     return ok
 
