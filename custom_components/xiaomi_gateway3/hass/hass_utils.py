@@ -284,7 +284,7 @@ def migrate_devices_store():
             # we can restore only zigbee uid to xiaomi did (not cloud did)
             if k.startswith("0x"):
                 did = "lumi." + k.lstrip("0x")
-                store_device = XDevice.restore.get(did, {})
+                store_device = XDevice.restore.setdefault(did, {})
                 store_device.setdefault("last_report_ts", v["decode_ts"])
 
             XDevice.restore.pop(k)
