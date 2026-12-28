@@ -2416,7 +2416,7 @@ DEVICES += [{
         BaseConv("day_out_water_times", "sensor", mi="2.p.1056"),
         BaseConv("water_shortage_status", "sensor", mi="2.p.1067"),
         BaseConv("filter_life_level", "sensor", mi="3.p.1076"),
-        BaseConv("battery_level", "sensor", mi="5.p.1003"),
+        BaseConv("battery", "sensor", mi="5.p.1003"),
     ],
 }, {
     19209: [None, "Eight Key Twenty-four Scene Switch V1", "cxw.remote.panv01"],
@@ -2467,8 +2467,8 @@ DEVICES += [{
         BaseConv("humidity", "sensor", mi="7.p.1002"),
         BaseConv("illuminance", "sensor", mi="2.p.1005"),
         MapConv("occupancy_status", "sensor", mi="2.p.1078", map={0: "NoOne", 1: "HasSomeone", 2: "MinorMotion", 3: "MovingAway", 4: "Approaching", 5: "StaticMotion", 6: "Moving", 7: "EnterIn"}),
-        BaseConv("no-one-duration", "sensor", mi="2.p.1079"),
-        BaseConv("has-someone-duration", "sensor", mi="2.p.1080")
+        BaseConv("no_one_duration", "sensor", mi="2.p.1079"),
+        BaseConv("has_someone_duration", "sensor", mi="2.p.1080")
     ]
 }, {
     22888: ["Xiaomi", "Double Wall Button", "xiaomi.remote.mcn002"],
@@ -3421,7 +3421,7 @@ DEVICES += [{
         MapConv("action", "sensor", mi="3.e.1.p.1", map={0: "stop", 1: "approach", 2: "away"}),
         # other sensors
         MathConv("occupancy_duration", "sensor", mi="2.p.3", entity={"category": "diagnostic", "enabled": False, "units": UNIT_MINUTES}),
-        MathConv("not_occupancy_duration", "sensor", mi="2.p.4", entity={"category": "diagnostic", "enabled": False, "units": UNIT_MINUTES}),
+        MathConv("absence_duration", "sensor", mi="2.p.4", entity={"category": "diagnostic", "enabled": False, "units": UNIT_MINUTES}),
         # occupancy settings
         MathConv("occupancy_timeout", "number", mi="2.p.2", min=3, max=10000, entity={"category": "config", "enabled": False, "units": UNIT_SECONDS}),
         InductionRange("induction_range", "text", mi="3.p.2", entity=ENTITY_CONFIG),
@@ -3435,7 +3435,7 @@ DEVICES += [{
         BoolConv("radar_occupancy", "binary_sensor", mi="3.p.4"),
         BoolConv("radar_enter_edge", "binary_sensor", mi="3.p.6"),
         MathConv("radar_occupancy_duration", "sensor", mi="3.p.11"),
-        MathConv("radar_no_one_duration", "sensor", mi="3.p.12"),
+        MathConv("radar_absence_duration", "sensor", mi="3.p.12"),
         BoolConv("radar_switch", "switch", mi="3.p.15"),
         BoolConv("bluetooth_group_online_status", "binary_sensor", mi="4.p.2"),
         BoolConv("bluetooth_group_enter_area", "binary_sensor", mi="4.p.5"),
@@ -4140,8 +4140,8 @@ DEVICES += [{
         ConstConv("action", mi="15.e.2", value=BUTTON_4_DOUBLE),
         ConstConv("action", mi="15.e.3", value=BUTTON_4_HOLD),
 
-        MapConv("indicator_light_mode_normal", "select", mi="16.p.1", map={0: "Follow", 1: "Opposite", 2: "Off", 3: "On"}, entity=ENTITY_CONFIG), # config
-        MapConv("indicator_light_mode_special", "select", mi="16.p.2", map={0: "Follow", 1: "Opposite", 2: "Off", 3: "On"}, entity=ENTITY_CONFIG), # config
+        MapConv("led_mode_normal", "select", mi="16.p.1", map={0: "Follow", 1: "Opposite", 2: "Off", 3: "On"}, entity=ENTITY_CONFIG), # config
+        MapConv("led_mode_special", "select", mi="16.p.2", map={0: "Follow", 1: "Opposite", 2: "Off", 3: "On"}, entity=ENTITY_CONFIG), # config
         BoolConv("backlight", "switch", mi="17.p.1", entity=ENTITY_CONFIG), # config
     ],
 }, {
@@ -4519,8 +4519,8 @@ DEVICES += [{
         MapConv("color_mode", mi="2.p.6", map={1: "rgb", 2: "color_temp"}),
         MapConv("mode", "select", mi="2.p.5", map={1: "Auto", 2: "Day", 3: "Color", 4: "Warmth", 5: "Leisure"}),
         BaseConv("battery", "sensor", mi="3.p.1"),
-        MapConv("main_ charging_state", "sensor", mi="3.p.2", map={0: "Not Plug", 1: "Plug In"}),
-        MapConv("sub_ charging_state", "sensor", mi="3.p.3", map={0: "No Equipment", 1: "Charging", 2: "Full", 3: "Inserted Without Charge"}),
+        MapConv("main_charging_state", "sensor", mi="3.p.2", map={0: "Not Plug", 1: "Plug In"}),
+        MapConv("sub_charging_state", "sensor", mi="3.p.3", map={0: "No Equipment", 1: "Charging", 2: "Full", 3: "Inserted Without Charge"}),
         BoolConv("delay_switch", "switch", mi="4.p.1"),
         MathConv("delay_time", "number", mi="4.p.2", min=1, max=60),
     ]
@@ -4633,7 +4633,7 @@ DEVICES += [{
         MapConv("action", mi="10.e.1.p.1", map={1: BUTTON_1_SINGLE, 2: BUTTON_2_SINGLE, 3: BUTTON_3_SINGLE, 4: BUTTON_4_SINGLE, 5: "button_5_single", 6: "button_6_single", 7: "button_7_single", 8: "button_8_single"}),
         MapConv("action", mi="10.e.2.p.1", map={1: BUTTON_1_DOUBLE, 2: BUTTON_2_DOUBLE, 3: BUTTON_3_DOUBLE, 4: BUTTON_4_DOUBLE, 5: "button_5_double", 6: "button_6_double", 7: "button_7_double", 8: "button_8_double"}),
         MapConv("action", mi="10.e.3.p.1", map={1: BUTTON_1_HOLD, 2: BUTTON_2_HOLD, 3: BUTTON_3_HOLD, 4: BUTTON_4_HOLD, 5: "button_5_hold", 6: "button_6_hold", 7: "button_7_hold", 8: "button_8_hold"}),
-        BaseConv("occupy", "binary_sensor", mi="11.p.11"),
+        BaseConv("occupancy", "binary_sensor", mi="11.p.11"),
     ],
 }, {
     15864: ["Linptech", "Linptech Wall Switch E2", "linp.switch.e2db3"],
@@ -4654,7 +4654,7 @@ DEVICES += [{
         ConstConv("action", mi="7.e.1", value=BUTTON_3_SINGLE),
         ConstConv("action", mi="5.e.2", value=BUTTON_3_DOUBLE),
         ConstConv("action", mi="7.e.3", value=BUTTON_3_HOLD),
-        BaseConv("occupy", "binary_sensor", mi="10.p.13"),
+        BaseConv("occupancy", "binary_sensor", mi="10.p.13"),
     ],
 }, {
     # https://home.miot-spec.com/spec/linp.switch.e5dbw1
@@ -4887,7 +4887,7 @@ DEVICES += [{
         MapConv("right_switch_mode", "select", mi="4.p.2", map={0: "Normal Switch", 1: "Wireless Switch", 2: "Flex Switch", 3: "Inching Switch", 4: "Normal + Wireless Switch"}),
         MapConv("led_mode_normal", "select", mi="16.p.1", map={0: "Follow Switch Status", 1: "Opposite To The Switch State", 2: "Often Out State", 3: "Normally On State"}),
         MapConv("led_mode_special", "select", mi="16.p.2", map={0: "Follow Switch Status", 1: "Opposite To The Switch State", 2: "Often Out State", 3: "Normally On State"}),
-        BaseConv("Backlight", "switch", mi="22.p.1"),
+        BaseConv("backlight", "switch", mi="22.p.1"),
         BaseConv("action", "sensor"),
         ConstConv("action", mi="12.e.1", value=BUTTON_SINGLE),
         ConstConv("action", mi="12.e.2", value=BUTTON_DOUBLE),
@@ -5176,7 +5176,7 @@ DEVICES += [{
         BaseConv("flex_switch", "switch", mi="2.p.12", entity=ENTITY_CONFIG),  # uint8, config
         BoolConv("night_light", "switch", mi="2.p.13", entity=ENTITY_CONFIG),  # config
         MathConv("fade_time", "number", mi="5.p.4", min=0, max=4294967295, multiply=0.001, entity={"category": "config", "units": UNIT_SECONDS}),
-        MathConv("lowest_brightness", "number", mi="5.p.5", min=0, max=100, entity=ENTITY_CONFIG),
+        MathConv("min_brightness", "number", mi="5.p.5", min=0, max=100, entity=ENTITY_CONFIG),
         BaseConv("master_slave_switch", "switch", mi="5.p.19", entity=ENTITY_CONFIG),
         MathConv("breathing_speed", "number", mi="5.p.15", min=0, max=4294967295, multiply=0.001, entity={"category": "config", "units": UNIT_SECONDS}),
         MathConv("beat_speed", "number", mi="5.p.16", min=0, max=4294967295, multiply=0.001, entity={"category": "config", "units": UNIT_SECONDS}),
@@ -5398,8 +5398,8 @@ DEVICES += [{
         MapConv("power_on_state", "select", mi="2.p.3", map={0: "Default", 1: "Off", 2: "On"}), # config
         BaseConv("action", "sensor", entity=ENTITY_DISABLED),
         ConstConv("action", mi="6.e.2", value=BUTTON_SINGLE),
-        BaseConv("Indicator Light Backlight", "switch", mi="6.p.1"),
-        BaseConv("Indicator Light Power Light", "switch", mi="6.p.2"),
+        BaseConv("backlight", "switch", mi="6.p.1"),
+        BaseConv("led", "switch", mi="6.p.2"),
     ],
 }, {
     11574: [None, "Mesh Double Wall Switch (no N)", "babai.switch.302ml"],
@@ -5413,8 +5413,8 @@ DEVICES += [{
         BaseConv("action", "sensor", entity=ENTITY_DISABLED),
         ConstConv("action", mi="6.e.1", value=BUTTON_1_SINGLE),
         ConstConv("action", mi="6.e.3", value=BUTTON_2_SINGLE),
-        BaseConv("Indicator Light Backlight", "switch", mi="6.p.1"),
-        BaseConv("Indicator Light Power Light", "switch", mi="6.p.2"),
+        BaseConv("backlight", "switch", mi="6.p.1"),
+        BaseConv("led", "switch", mi="6.p.2"),
     ],
 }, {
     11575: [None, "Mesh Triple Wall Switch (no N)", "babai.switch.303ml"],
@@ -5432,8 +5432,8 @@ DEVICES += [{
         ConstConv("action", mi="6.e.1", value=BUTTON_1_SINGLE),
         ConstConv("action", mi="6.e.2", value=BUTTON_2_SINGLE),
         ConstConv("action", mi="6.e.3", value=BUTTON_3_SINGLE),
-        BaseConv("Indicator Light Backlight", "switch", mi="6.p.1"),
-        BaseConv("Indicator Light Power Light", "switch", mi="6.p.2"),
+        BaseConv("backlight", "switch", mi="6.p.1"),
+        BaseConv("led", "switch", mi="6.p.2"),
     ],
 }, {
     21667: ["PTX", "Smart Wall Switch Panel", "PTX-X1TPM", "090615.switch.x1tpm"],
@@ -5481,7 +5481,7 @@ DEVICES += [{
         MathConv("has_someone_duration", "sensor", mi="2.p.3"),
         MathConv("no_one_duration", "sensor", mi="2.p.4", multiply=60),
         BaseConv("led", "switch", mi="3.p.1", entity=ENTITY_CONFIG),
-        BaseConv("relay_switch", "switch", mi="4.p.1"),
+        BaseConv("relay", "switch", mi="4.p.1"),
         MathConv("fault", "sensor", mi="5.p.3")
     ],
 }, {
