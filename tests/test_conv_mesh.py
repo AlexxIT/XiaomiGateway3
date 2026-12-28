@@ -128,11 +128,21 @@ def test_21607():
 def test_11724():
     device = XDevice(11724)
 
-    p = device.decode({"did": "123", "siid": 3, "piid": 16, "value": 23591044})
-    assert p == {"night_light_time": "23:59-10:44"}
+    for value, time in (
+        (23591044, "23:59-10:44"),
+        (8302200, "08:30-22:00"),
+        (600, "00:00-06:00"),
+        (0, "00:00-00:00"),
+    ):
+        p = device.decode(
+            {"did": "123", "siid": 3, "piid": 16, "value": value}
+        )
+        assert p == {"night_light_time": time}
 
-    p = device.encode({"night_light_time": "23:59-10:44"})
-    assert p["params"] == [{"did": None, "siid": 3, "piid": 16, "value": 23591044}]
+        p = device.encode({"night_light_time": time})
+        assert p["params"] == [
+            {"did": None, "siid": 3, "piid": 16, "value": value}
+        ]
 
 
 def test_25417_gradient_times():
