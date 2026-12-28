@@ -37,7 +37,7 @@ async def gateway_info(host: str, token: str = None, key: str = None) -> dict | 
             info = await sh.get_miio_info()
         info["host"] = host
         return info
-    except:
+    except Exception:
         pass
 
     if not token:
@@ -197,7 +197,7 @@ async def get_room_mapping(cloud: MiCloud, host: str, token: str):
             result += f"\n- {local_id}: {cloud_name}"
         return result
 
-    except:
+    except Exception:
         return "Can't get from cloud"
 
 
