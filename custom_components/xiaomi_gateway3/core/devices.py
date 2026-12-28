@@ -1650,6 +1650,14 @@ DEVICES += [{
     ],
     # "ttl": "3d",  # battery every 1 day
 }, {
+    35845: ["Xiaomi", "Door/Window Sensor 3", "MCCGQ03LM", "xiaomi.magnet.03"],
+    "spec": [
+        MapConv("contact", "binary_sensor", mi="2.p.1012", map={True: False, False: True}),
+        BaseConv("action", "sensor"),
+        ConstConv("action", mi="2.e.1026", value="door_not_closed"),
+        MapConv("battery_level", "sensor", mi="3.p.1107", map={0: "Sufficient", 1: "Low"}),
+    ],
+}, {
     #yeelink.remote.swd5 https://home.miot-spec.com/spec/yeelink.remote.swd5
     21222: ["Yeelight", "K Series 4-Key Wall Switch", "YLYKG-0129", "yeelink.remote.swd5"],
     "spec": [
