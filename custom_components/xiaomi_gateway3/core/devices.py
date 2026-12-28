@@ -3411,9 +3411,8 @@ DEVICES += [{
         MapConv("occupancy_status", "sensor", mi="2.p.1", map={0: "NoOne", 1: "EnterIn", 2: "SmallMove", 3: "MicroMove", 4: "Approaching", 5: "MoveAway"}),
     ],
 }, {
-    10441: ["Linptech", "Presence Sensor ES1", "ES1ZB", "linp.sensor_occupy.hb01"],
     17160: ["Yeelight", "Human Presence Sensor", "yeelink.sensor_occupy.a"],
-    "spec": [
+    "spec": (es1_spec := [
         # main sensors
         BoolConv("occupancy", "binary_sensor", mi="2.p.1"),
         MathConv("distance", "sensor", mi="3.p.3"),
@@ -3427,6 +3426,13 @@ DEVICES += [{
         InductionRange("induction_range", "text", mi="3.p.2", entity=ENTITY_CONFIG),
         MathConv("approach_distance", "number", mi="3.p.4", min=1, max=5, entity={"category": "config", "units": UNIT_METERS}),
         BaseConv("led", "switch", mi="4.p.1"),  # bool, config
+    ]),
+}, {
+    10441: ["Linptech", "Presence Sensor ES1", "ES1ZB", "linp.sensor_occupy.hb01"],
+    "spec": es1_spec + [
+        MathConv("occupancy_delay", "number", mi="3.p.5", min=0, max=60000, entity={"category": "config", "enabled": False, "units": "ms"}),
+        MapConv("sensitivity", "select", mi="3.p.8", map={0: "Low", 1: "Middle", 2: "High", 3: "User-defined"}, entity=ENTITY_CONFIG),
+        MapConv("approach_event", "switch", mi="3.p.32", map={0: True, 1: False}, entity=ENTITY_CONFIG),
     ],
 }, {
     13156: ["AInice", "AInice Dual Presence Sensor", "ainice.sensor_occupy.rd"],
