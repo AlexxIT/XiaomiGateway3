@@ -55,7 +55,7 @@ def test_22819():
         {"siid": 2, "piid": 13, "value": False},
     ]) == {
         "light": True, "brightness": 255, "color_temp": 200, "effect": "None",
-        "power_on_state": "On", "flex_switch": False, "night_light_switch": False,
+        "power_on_state": "On", "flex_switch": False, "night_light": False,
     }
     assert device.decode({"siid": 2, "piid": 7, "value": 6}) == {}
     for code, effect in ((4, "Day"), (7, "Warmth"), (23, "Rhythm")):
