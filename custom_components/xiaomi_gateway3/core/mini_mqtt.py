@@ -176,6 +176,7 @@ class MiniMQTT:
         return raw[3] == 0
 
     async def connect(self, host: str) -> bool:
+        resp = False
         try:
             resp = await asyncio.wait_for(self._connect(host), self.timeout)
             if resp and self.pub_buffer:
@@ -183,6 +184,9 @@ class MiniMQTT:
             return resp
         except Exception:
             return False
+        finally:
+            if not resp:
+                await self.close()
 
     async def disconnect(self):
         msg = RawMessage.disconnect()
