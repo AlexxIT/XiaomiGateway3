@@ -26,7 +26,7 @@ class MultiGateway(
     main_task: asyncio.Task | None = None
 
     def start(self):
-        if self.main_task:
+        if self.main_task and not self.main_task.done():
             return
         self.debug("start")
         self.main_task = asyncio.create_task(self.run_forever())
@@ -38,7 +38,7 @@ class MultiGateway(
         self.debug("stop")
         # wait main task for finished: mqtt disconnect and gateway available false
         # updated for all devices
-        while not self.main_task.cancelled():
+        while not self.main_task.done():
             self.main_task.cancel()
             await asyncio.sleep(0.1)
         self.main_task = None
