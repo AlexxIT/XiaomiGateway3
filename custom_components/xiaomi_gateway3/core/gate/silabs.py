@@ -89,7 +89,7 @@ class SilabsGateway(XGateway):
                 #   ==========handleUnknownDevice============
                 #   {"sourceAddress":"0x4A53","eui64":"0x0000000000000000"...}
                 for device in self.devices.values():
-                    if device.nwk == nwk:
+                    if device.nwk == nwk and self in device.gateways:
                         break
                 else:
                     self.debug("message from unknown IEEE")
