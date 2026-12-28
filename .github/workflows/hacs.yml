@@ -1,18 +1,16 @@
-name: HACS validation
+name: Validate
 
-on:
-  push:
-  pull_request:
+on: [ push, pull_request ]
 
 jobs:
   hacs:
-    runs-on: "ubuntu-latest"
+    runs-on: ubuntu-latest
     steps:
-      - uses: "actions/checkout@v2"
-      - uses: "hacs/action@main"
-        with: { category: "integration" }
+      - uses: hacs/action@main
+        with: { category: integration }
+
   hassfest:
-    runs-on: "ubuntu-latest"
+    runs-on: ubuntu-latest
     steps:
-      - uses: "actions/checkout@v3"
-      - uses: "home-assistant/actions/hassfest@master"
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
