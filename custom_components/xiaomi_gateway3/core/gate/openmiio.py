@@ -66,7 +66,7 @@ class OpenMiioGateway(XGateway):
             self.device.dispatch({GATEWAY: msg.json})
 
         elif msg.topic == "miio/command_ack":
-            if ack := self.miio_ack.get(msg.json["id"]):
+            if (ack := self.miio_ack.get(msg.json["id"])) and not ack.done():
                 ack.set_result(msg.json)
 
         elif msg.topic == "miio/report":
