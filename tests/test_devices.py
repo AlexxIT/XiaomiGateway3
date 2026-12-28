@@ -1,5 +1,4 @@
 import re
-import warnings
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from itertools import combinations
@@ -131,11 +130,50 @@ def normalize(attr):
     return re.sub(r"[^a-z0-9]", "", attr.lower())
 
 
-def name_similarity(a, b):
+INDEX_PATTERN = re.compile(r"_(?:[0-9]+|[a-z])$")
+DISTINCT_WORDS = (
+    {"on", "off"},
+    {"min", "max"},
+    {"left", "middle", "right"},
+    {"co", "eco"},
+)
+REDUNDANT_SUFFIXES = {
+    "switch": {"switch", "enable", "enabled"},
+    "sensor": {"sensor"},
+    "binary_sensor": {"sensor"},
+    "number": {"number"},
+    "select": {"select"},
+}
+
+
+def normalize_suffix(attr, domain):
+    base, _, suffix = attr.rpartition("_")
+    if base and suffix in REDUNDANT_SUFFIXES.get(domain, ()):
+        return base
+    return attr
+
+
+def is_distinct_name(a, b):
+    if INDEX_PATTERN.sub("", a) == INDEX_PATTERN.sub("", b):
+        return True
+
+    aw, bw = a.split("_"), b.split("_")
+    if len(aw) == len(bw):
+        diff = [(x, y) for x, y in zip(aw, bw) if x != y]
+        if len(diff) == 1:
+            return any(set(diff[0]) <= group for group in DISTINCT_WORDS)
+    return False
+
+
+def name_similarity(a, b, domain):
     if normalize(a) == normalize(b):
         return "same normalized name"
     if sorted(a.split("_")) == sorted(b.split("_")):
         return "same words"
+    if normalize_suffix(a, domain) == normalize_suffix(b, domain):
+        return "same name without domain suffix"
+    if is_distinct_name(a, b):
+        return
     if len(a) >= 5 and len(b) >= 5:
         if SequenceMatcher(None, a, b).ratio() >= 0.85:
             return "similar spelling"
@@ -150,12 +188,14 @@ def test_similar_entity_names():
     lines = []
     for domain, counts in sorted(usage.items()):
         for a, b in combinations(sorted(counts), 2):
-            reason = name_similarity(a, b)
+            reason = name_similarity(a, b, domain)
             if reason:
                 lines.append(
                     f"{domain}: {a!r} ({counts[a]}) / "
                     f"{b!r} ({counts[b]}): {reason}"
                 )
 
-    if lines:
-        warnings.warn("Suspicious entity names:\n" + "\n".join(lines), stacklevel=1)
+    assert not lines, (
+        f"\nFound {len(lines)} suspicious entity name pairs:\n"
+        + "\n".join(lines)
+    )
