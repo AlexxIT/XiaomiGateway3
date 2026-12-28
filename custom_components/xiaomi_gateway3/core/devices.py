@@ -5997,6 +5997,18 @@ DEVICES += [{
         BoolConv("night_light_switch", "switch", mi="2.p.13"),
     ],
 }, {
+    # https://home.miot-spec.com/spec/jygzm.light.wy0a01
+    35413: ["JuYouGuang", "Mesh 2.0 Lightstrip", "jygzm.light.wy0a01"],
+    "spec": [
+        BaseConv("light", "light", mi="2.p.1"),
+        BrightnessConv("brightness", mi="2.p.2", max=100),
+        ColorTempKelvin("color_temp", mi="2.p.3", mink=2700, maxk=6500),
+        MapConv("mode", "select", mi="2.p.7", map={0: "None", 4: "Day", 5: "Night", 7: "Warmth", 8: "Tv", 9: "Reading", 10: "Computer", 11: "Hospitality", 12: "Entertainment", 13: "Wakeup", 14: "Dusk", 15: "Sleep", 16: "Scene 1", 17: "Scene 2", 18: "Scene 3", 19: "Scene 4", 20: "Eye Protection", 21: "Breath", 22: "Beat", 23: "Rhythm"}, entity=ENTITY_CONFIG),
+        MapConv("power_on_state", "select", mi="2.p.9", map={0: "Default", 1: "On", 2: "Off"}, entity=ENTITY_CONFIG),
+        BaseConv("flex_switch", "switch", mi="2.p.12", entity=ENTITY_CONFIG),
+        BaseConv("night_light", "switch", mi="2.p.13", entity=ENTITY_CONFIG),
+    ],
+}, {
     "default": "mesh",  # default Mesh device
     "spec": [
         BaseConv("switch", "switch", mi="2.p.1", entity=ENTITY_LAZY),  # bool
