@@ -69,8 +69,9 @@ class RawMessage:
         self.raw += value.to_bytes(length, "big")
 
     def write_str(self, value: str):
-        self.write_int(len(value), 2)
-        self.raw += value.encode()
+        data = value.encode()
+        self.write_int(len(data), 2)
+        self.raw += data
 
     def write_len(self):
         buf = b""
