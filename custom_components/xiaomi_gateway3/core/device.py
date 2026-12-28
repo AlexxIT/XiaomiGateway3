@@ -25,8 +25,9 @@ try:
 
     # noinspection PyUnresolvedReferences
     from xiaomi_gateway3 import DEVICES  # loading external converters
-except ModuleNotFoundError:
-    pass
+except ModuleNotFoundError as e:
+    if e.name != "xiaomi_gateway3":
+        _LOGGER.exception("Can't load external converters")
 except Exception as e:
     _LOGGER.error("Can't load external converters", exc_info=e)
 finally:
