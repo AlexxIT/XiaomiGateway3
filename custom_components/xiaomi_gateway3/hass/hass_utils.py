@@ -297,7 +297,7 @@ def migrate_uid(uid: str) -> str:
     if uid.startswith("0x"):
         # ZIGBEE format should be "0x" + 16 hex lowercase
         if len(uid) < 18:
-            return f"0x{uid[2:]:>016s}"
+            return "0x" + uid[2:].zfill(16)
     elif len(uid) == 12:
         # GATEWAY, BLE, MESH format should be 12 hex lowercase
         if uid.isupper():
