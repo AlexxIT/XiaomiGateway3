@@ -193,7 +193,7 @@ class MiniMQTT:
             _LOGGER.debug("Can't disconnect")
 
     async def subscribe(self, topic: str):
-        self.msg_id += 1
+        self.msg_id = self.msg_id % 65535 + 1
         msg = RawMessage.subscribe(self.msg_id, topic)
         try:
             self.writer.write(msg)
