@@ -113,6 +113,9 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         await gw.stop()
         gw.remove_all_devices()
 
+        for platform in PLATFORMS:
+            XEntity.ADD.pop(entry.entry_id + platform, None)
+
     return ok
 
 
