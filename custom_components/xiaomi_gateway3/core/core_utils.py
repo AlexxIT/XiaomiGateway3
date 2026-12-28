@@ -287,9 +287,11 @@ class SimpleHTTP:
     async def receive(self, request: web.Request):
         try:
             raw = await asyncio.wait_for(request.read(), 15)
-            self.receiver.set_result(raw)
+            if not self.receiver.done():
+                self.receiver.set_result(raw)
         except Exception as e:
-            self.receiver.set_exception(e)
+            if not self.receiver.done():
+                self.receiver.set_exception(e)
         return web.Response()
 
     @property
