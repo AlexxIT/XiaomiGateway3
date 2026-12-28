@@ -123,7 +123,7 @@ Some BLE devices may or may not have battery data depending on the device firmwa
 
 Gateway entity shows connection state to gateway. It has many useful information in attributes.
 
-Zigbee, BLE, Mesh and Matter devices has optional `zigbee`, `ble`, `mesh`, `matter` that shows `last_report` time in state and may useful intormation in attributes.
+Zigbee, BLE, Mesh and Matter devices has optional `zigbee`, `ble`, `mesh`, `matter` that shows `last_report` time in state and may useful information in attributes.
 
 ### Add new device
 
@@ -191,7 +191,7 @@ Most **older Xiaomi/Aqara Zigbee devices** can also be added to China and to Eur
 
 New **Zigbee devices from E1 series** can be added ONLY to China cloud servers. They supported in official Mi Home application.
 
-New **Zigbee devices from H1 and T1 series** are not officially supported in Mi Home. But they can be added ONLY to China cloud servers. You can controll them from Hass (check supported list) but not from stock Mi Home application. Some of this model (mostly H1 switches and T1 relays) can be controlled from [Mi Home by Vevs](https://www.kapiba.ru/2017/11/mi-home.html).
+New **Zigbee devices from H1 and T1 series** are not officially supported in Mi Home. But they can be added ONLY to China cloud servers. You can control them from Hass (check supported list) but not from stock Mi Home application. Some of this model (mostly H1 switches and T1 relays) can be controlled from [Mi Home by Vevs](https://www.kapiba.ru/2017/11/mi-home.html).
 
 Some of **Bluetooth BLE and Mesh** can be added ONLY to China cloud. But with [Mi Home by Vevs](https://www.kapiba.ru/2017/11/mi-home.html) they can be added to any cloud.
 
@@ -304,7 +304,7 @@ Available commands:
 Only for Xiaomi Multimode Gateway 1:
 
 - **Gateway firmware Lock** - block the gateway firmware update ([read more](#supported-firmwares))
-- **Zigbee flash EZSP** - update zigbee chip firmare (incompatible with MiHome mode)
+- **Zigbee flash EZSP** - update zigbee chip firmware (incompatible with MiHome mode)
 
 ## Advanced config
 
@@ -487,7 +487,7 @@ Zigbee devices will not migrate from Mi Home to ZHA. You will need to pair them 
 
 **IMPORTANT**. According to real user reviews zigbee2mqtt does not work well with EFR32 chips. More positive feedback when working with ZHA.
 
-[Zigbee2MQTT](https://www.zigbee2mqtt.io/) is a bigest project that support [hundreds](https://www.zigbee2mqtt.io/information/supported_devices.html) Zigbee devices from different vendors. And can be integrate with a lot of home automation projects.
+[Zigbee2MQTT](https://www.zigbee2mqtt.io/) is a biggest project that support [hundreds](https://www.zigbee2mqtt.io/information/supported_devices.html) Zigbee devices from different vendors. And can be integrate with a lot of home automation projects.
 
 **Note:** The zigbee chip of this gateway (EFR32 EZSP) is supported in zigbee2mqtt in [experimental mode](https://www.zigbee2mqtt.io/guide/adapters/#experimental).
 
@@ -625,7 +625,7 @@ Put your Gateways and your child bluetooth/zigbee devices far away from **USB 3.
 **Lost connection with Zigbee and Bluetooth devices**
 
 - Check [network config](#network-configuration) readme section, gateway and Wi-Fi router settings must be fully matched to all items in the section
-- Turn on stat sesors ([Settings](https://my.home-assistant.io/redirect/config/) > [Integrations](https://my.home-assistant.io/redirect/integrations/) > Gateway 3 > Configure > Add statisic sensors)
+- Turn on stat sesors ([Settings](https://my.home-assistant.io/redirect/config/) > [Integrations](https://my.home-assistant.io/redirect/integrations/) > Gateway 3 > Configure > Add statistic sensors)
 - Check that the connection to the Gateway is not dropped for weeks (`_gateway` sensor value means connection uptime)
 - Check that the zigbee error rate is not increasing at a high rate (`zigbee_oe` attribute in `_gateway` sensor, normal rate: 1-2 errors per hour)
 - Check that CPU utilisation is within normal values (`load_avg` attribute in `_gateway` sensor (first 3 items), normal value: below 3)
@@ -670,7 +670,7 @@ Additional settings
 
 **3. Hass default config**
 
-You can set custom modes for custom gateways from GUI. Witout custom modes you won't see gateways logs.
+You can set custom modes for custom gateways from GUI. Without custom modes you won't see gateways logs.
 
 ```yaml
 logger:
@@ -713,7 +713,7 @@ A. It depends on the gateway model and firmware version. Read the "Supported Fir
 A. You decide. If all of your Zigbee devices are supported in Mi Home, it is best to use it. If you have two hubs - you can use one of them in Mi Home mode, and the second in ZHA mode. Or you can also use the hub in Mi Home mode with Xiaomi devices and a Zigbee USB Dongle for other Zigbee devices.
 
 **Q. How many Zigbee devices does the hub support?**  
-A. The hub can connect directly up to 32 battery-powered devices (end devices). And **additionaly** up to 26 powered devices (routers). Other devices on your network can work through routers. The maximum number of devices is unknown. Official Xiaomi documentation writes about 128 devices.
+A. The hub can connect directly up to 32 battery-powered devices (end devices). And **additionally** up to 26 powered devices (routers). Other devices on your network can work through routers. The maximum number of devices is unknown. Official Xiaomi documentation writes about 128 devices.
 
 **Q. Why does the two-button switch only have one entity action?**  
 A. All button clicks are displayed in the status of that one entity.
@@ -722,6 +722,6 @@ A. All button clicks are displayed in the status of that one entity.
 
 - [Russian Telegram Community](https://t.me/xiaomi_gw_v3_hack)
 - [Italian Telegram Community](https://t.me/HassioHelp)
-- [Russian video about instal integration](https://youtu.be/FVWfjE5tx2g)
+- [Russian video about install integration](https://youtu.be/FVWfjE5tx2g)
 - [Russian article about flash gateway](https://simple-ha.ru/posts/261)
 - [Home Assistant Community](https://community.home-assistant.io/t/xiaomi-mijia-smart-multi-mode-gateway-zndmwg03lm-support/159586)
