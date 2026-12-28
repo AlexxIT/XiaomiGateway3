@@ -202,11 +202,14 @@ async def show_device_info(
         msg += f" [miot-spec.com](https://home.miot-spec.com/s/{model})"
 
         # 5. link to miot-spec.org
-        spec = await get_miot_spec(hass)
-        for i in spec["instances"]:
-            if i["model"] == model:
-                msg += f" [miot-spec.org](https://miot-spec.org/miot-spec-v2/instance?type={i['type']})"
-                break
+        try:
+            spec = await get_miot_spec(hass)
+            for i in spec["instances"]:
+                if i["model"] == model:
+                    msg += f" [miot-spec.org](https://miot-spec.org/miot-spec-v2/instance?type={i['type']})"
+                    break
+        except Exception:
+            _LOGGER.debug("Can't load MiOT spec", exc_info=True)
 
     persistent_notification.async_create(hass, msg, title, notification_id)
 
