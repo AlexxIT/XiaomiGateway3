@@ -237,3 +237,22 @@ def test_3129():
         "method": "action",
         "params": {"aiid": 1, "did": 123, "in": [], "siid": 4},
     }
+
+
+def test_22777():
+    device = XDevice(22777, did="123")
+    for code, fault in enumerate(
+        ("No Faults", "Over Temperature", "Overload", "Overload And Overheat")
+    ):
+        assert device.decode({"siid": 2, "piid": 3, "value": code}) == {"fault": fault}
+    assert device.decode({"siid": 2, "piid": 3, "value": 4}) == {}
+    assert device.decode({"siid": 5, "piid": 1, "code": -4004}) == {}
+
+    for locked in (True, False):
+        assert device.decode({"siid": 5, "piid": 1, "value": locked}) == {
+            "child_lock": locked
+        }
+        assert device.encode({"child_lock": locked}) == {
+            "method": "set_properties",
+            "params": [{"did": "123", "siid": 5, "piid": 1, "value": locked}],
+        }
