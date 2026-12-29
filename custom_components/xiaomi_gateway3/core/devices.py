@@ -2378,7 +2378,7 @@ DEVICES += [{
         BLEByteConv("battery", "sensor", mi=20483),  # uint8
         MathConv("temperature", mi="2.p.1001", round=1),
         MathConv("humidity", mi="2.p.1002", round=1),
-        BaseConv("battery", mi="4.p.1003", entity=ENTITY_LAZY),
+        BaseConv("battery", mi="4.p.1003"),
         BaseConv("action", "sensor"),
         ConstConv("action", mi="5.e.1012", value=BUTTON_SINGLE),
         ConstConv("action", mi="5.e.1013", value=BUTTON_DOUBLE),
