@@ -5510,7 +5510,7 @@ DEVICES += [{
 }, {
     25417: ["Linptech", "Smart Downlight", "LD6B-CW-T8", "linp.light.ld5bcw"],
     "spec": [
-        BaseConv("light", "light", mi="2.p.1"),
+        BaseConv("light", "light", mi="2.p.1", entity={"effect_attr": "mode"}),
         BrightnessConv("brightness", mi="2.p.2", max=100),
         ColorTempKelvin("color_temp", mi="2.p.3", mink=2700, maxk=6500),
         MapConv("mode", "select", mi="2.p.7", map={0: "None", 1: "TV", 2: "Reading", 3: "Computer", 4: "Hospitality", 5: "Entertainment", 6: "Lighting", 7: "Night light", 8: "Warmth"}),
@@ -6194,11 +6194,18 @@ DEVICES += [{
 DEVICES += [{
     1047: ["Yeelight", "Classic Group", "yeelink.light.dn2grp"],
     1054: ["Yeelight", "Mesh Group", "yeelink.light.mb1grp"],
-    68286: ["Xiaomi", "Light Group", "mijia.light.group3"],
     "spec": [
         BaseConv("light", "light", mi="2.p.1", entity={"icon": "mdi:lightbulb-group"}),  # bool
         BrightnessConv("brightness", mi="2.p.2", max=65535),  # uint16
         ColorTempKelvin("color_temp", mi="2.p.3"),  # uint32, 2700..6500
+    ]
+}, {
+    68286: ["Xiaomi", "Light Group", "mijia.light.group3"],
+    "spec": [
+        BaseConv("light", "light", mi="2.p.1", entity={"icon": "mdi:lightbulb-group", "effect_attr": "group_effect"}),
+        BrightnessConv("brightness", mi="2.p.2", max=65535),
+        ColorTempKelvin("color_temp", mi="2.p.3"),
+        MapConv("group_effect", mi="2.p.6", map={3: "TV", 4: "Hospitality", 5: "Night", 6: "Computer"}),
     ]
 }, {
     71017: ["Xiaomi", "Curtain Group", "lumi.curtain.hmcn04"],
