@@ -47,7 +47,7 @@ Home Assistant custom component for control **Xiaomi Multimode Gateway** (aka Ga
 * [Handle BLE Locks](#handle-ble-locks)
 * [Obtain Mi Home device token](#obtain-mi-home-device-token)
 * [Multiple Hass](#multiple-hass)
-* [Disable Buzzer](#disable-buzzer)
+* [Xiaomi Multimode Gateway beeper](#xiaomi-multimode-gateway-beeper)
 * [How it works](#how-it-works)
 * [Troubleshooting](#troubleshooting)
 * [Debug mode](#debug-mode)
