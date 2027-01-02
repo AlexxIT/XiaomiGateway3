@@ -326,9 +326,9 @@ class BLEScaleS400(BaseConv):
             payload["heart_rate"] = heart_rate + 50
         if impedance != 0:
             if weight != 0:
-                payload["impedance_high"] = impedance / 10
-            else:
                 payload["impedance_low"] = impedance / 10
+            else:
+                payload["impedance_high"] = impedance / 10
 
 
 class BLEScaleS800(BaseConv):
